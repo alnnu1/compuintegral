@@ -7,7 +7,7 @@ if __name__ == '__main__':
     app = QApplication()
     QApplication.setOrganizationName(constraints.application_name)
 
-    # TODO: Check if display name is set only using the setApplicationName() function
+    # TODO: Check if display name is set only using setApplicationName()
     QApplication.setApplicationDisplayName(constraints.application_name)
 
     QApplication.setApplicationName(constraints.application_name)

@@ -1,3 +1,3 @@
-# Formateo de codigo
+# Formato de codigo
 
-https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+https://peps.python.org/pep-0008

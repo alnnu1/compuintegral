@@ -6,17 +6,20 @@ class LoginForm(QDialog):
     user_text = 'Usuario:'
     password_text = 'Contraseña:'
 
+    field_maxlenght = 50
+
     def __init__(self):
         super().__init__()
         self.setWindowTitle(self.window_title)
 
+        #TODO: Set a fixed or floating window by default
+
         user_field = QLineEdit()
+        user_field.setMaxLength(self.field_maxlenght)
 
         password_field = QLineEdit()
         password_field.setEchoMode(QLineEdit.EchoMode.Password)
-        password_field.setPlaceholderText('hskdjsd')
-
-        layout = QVBoxLayout(self)
+        password_field.setMaxLength(self.field_maxlenght)
 
         formLayout = QFormLayout()
         formLayout.addRow(self.user_text, user_field)
@@ -28,7 +31,13 @@ class LoginForm(QDialog):
         acceptButton = formButtons.button(QDialogButtonBox.StandardButton.Ok)
         acceptButton.setEnabled(False)
 
+        closeButton = formButtons.button(QDialogButtonBox.StandardButton.Close)
+        closeButton.clicked.connect(self.close)
+
+        layout = QVBoxLayout(self)
+
         layout.addLayout(formLayout)
         layout.addWidget(formButtons)
+
 
 
