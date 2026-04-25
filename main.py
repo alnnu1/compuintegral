@@ -1,8 +1,9 @@
 from PySide6.QtWidgets import QApplication, QLabel
-from gui.login import LoginForm
+from ui.main_window import MainWindow
 import constraints
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
 
     app = QApplication()
     QApplication.setOrganizationName(constraints.application_name)
@@ -12,7 +13,6 @@ if __name__ == '__main__':
 
     QApplication.setApplicationName(constraints.application_name)
 
-    window = LoginForm()
+    window = MainWindow()
     window.show()
     app.exec()
-
