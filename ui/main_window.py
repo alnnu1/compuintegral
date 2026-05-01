@@ -1,10 +1,13 @@
 from PySide6.QtWidgets import (
     QMainWindow,
+    QMenuBar,
+    QDockWidget,
+    QMenu,
     QListWidget,
-    QListWidgetItem,
-    QGridLayout,
-    QPushButton,
+    QTableView,
 )
+
+from PySide6.QtCore import Qt
 
 
 class MainWindow(QMainWindow):
@@ -13,28 +16,29 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.showMaximized()
-        self.setGeometry(100, 100, 400, 100)
 
-        layout = QGridLayout(self)
-        self.setLayout(layout)
+        agregar_submenu = QMenu("Agregar")
+        agregar_submenu.addAction("Cliente")
+        agregar_submenu.addAction("Orden de servicio")
+        agregar_submenu.addAction("Equipo")
 
-        self.list_widget = QListWidget(self)
-        self.list_widget.height = 400
-        self.list_widget.addItems(["Learn Python", "Master PyQt"])
-        layout.addWidget(self.list_widget, 0, 0, 4, 1)
+        menubar = QMenuBar()
+        menubar.addMenu(agregar_submenu)
+        menubar.addMenu("Configuración")
 
-        # create buttons
-        add_button = QPushButton("Add")
+        self.setMenuBar(menubar)
 
-        insert_button = QPushButton("Insert")
+        side_menu = QListWidget()
+        side_menu.addItem("Clientes")
+        side_menu.addItem("Ordenes de servicio")
 
-        remove_button = QPushButton("Remove")
+        dockwidget = QDockWidget()
 
-        clear_button = QPushButton("Clear")
+        dockwidget.setAllowedAreas(Qt.LeftDockWidgetArea)
+        dockwidget.setWidget(side_menu)
 
-        layout.addWidget(add_button, 0, 1)
-        layout.addWidget(insert_button, 1, 1)
-        layout.addWidget(remove_button, 2, 1)
-        layout.addWidget(clear_button, 3, 1)
+        self.addDockWidget(Qt.LeftDockWidgetArea, dockwidget)
 
-        # show the window
+        # Temporal
+        tabla = QTableView()
+        self.setCentralWidget(tabla)

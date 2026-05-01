@@ -1,5 +1,9 @@
 application_name = "Compu-Fácil"
 
+# Constants for configuration
+host = "localhost"
+schema = "compufacil"
+
 # Maximum lenght for common full names
 name_lenght = 50
 
