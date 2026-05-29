@@ -1,20 +1,20 @@
-# Test file for testing the database
+# Test file for testing the funtionality of the database
 
-from db.base import start_db
 from db.models.cliente import Cliente
 import asyncio
+from db.session_manager import session_manager
 
 
 # Approach to create a table and insert a field
 async def async_main():
-    async with Session as session:
-        # Example of an object
-        spongebob = Cliente(
-            nombre="spongebob",
-            telefono="6182213232",
-        )
-        session.add(spongebob)
+    await session_manager.init_db()
+    bob = Cliente(nombre="bob espona", telefono="6282334392")
+    print(bob)
+
+    async with session_manager.get_session() as session:
+        session.add(bob)
         await session.commit()
 
+    await session_manager.close()
 
-asyncio.run(start_db("aln", "aln"))
+asyncio.run(async_main())

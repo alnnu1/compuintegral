@@ -2,21 +2,35 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMenuBar,
     QDockWidget,
+    QLabel,
     QMenu,
+    QToolBar,
     QListWidget,
     QTableView,
 )
 
 from PySide6.QtCore import Qt
+from db.models_qt.clientes_model import ClientesModel
 
 
 class MainWindow(QMainWindow):
 
     def __init__(self):
         super().__init__()
-
         self.showMaximized()
 
+        self.populate_sidebar()
+        self.populate_menubar()
+        self.populate_toolbar()
+
+        # Temporal
+        tabla = QTableView()
+        
+        self.cliente_modelo = ClientesModel()
+        tabla.setModel(self.cliente_modelo)
+        self.setCentralWidget(tabla)
+
+    def populate_menubar(self):
         agregar_submenu = QMenu("Agregar")
         agregar_submenu.addAction("Cliente")
         agregar_submenu.addAction("Orden de servicio")
@@ -28,17 +42,30 @@ class MainWindow(QMainWindow):
 
         self.setMenuBar(menubar)
 
+    def populate_sidebar(self):
+        dockwidget = QDockWidget()
+
         side_menu = QListWidget()
         side_menu.addItem("Clientes")
         side_menu.addItem("Ordenes de servicio")
-
-        dockwidget = QDockWidget()
 
         dockwidget.setAllowedAreas(Qt.LeftDockWidgetArea)
         dockwidget.setWidget(side_menu)
 
         self.addDockWidget(Qt.LeftDockWidgetArea, dockwidget)
 
-        # Temporal
-        tabla = QTableView()
-        self.setCentralWidget(tabla)
+    def populate_toolbar(self):
+        dockwidget = QDockWidget()
+        toolbar = QToolBar()
+        toolbar.addAction("Agregar")
+        toolbar.addAction("Modificar")
+
+        toolbar.addSeparator()
+
+        buscar_texto = QLabel()
+        buscar_texto.setText("Buscar: ")
+
+        toolbar.addWidget(buscar_texto)
+
+        dockwidget.setWidget(toolbar)
+        self.addDockWidget(Qt.TopDockWidgetArea, dockwidget)
