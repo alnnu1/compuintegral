@@ -5,11 +5,11 @@ host = "localhost"
 schema = "compufacil"
 
 # TEMPORAL USE FOR CREDENTIALS
-user = "alo"
-password = ""
+user = "aln"
+password = "aln"
 
 # Maximum lenght for common full names
-name_lenght = 50
+name_lenght = 75
 
-# Lenght for telephone information (e.g. 6182234343)
-telephone_lenght = 10
+# Lenght for phone number information (e.g. 6182234343)
+phone_number_lenght = 10

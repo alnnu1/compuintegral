@@ -9,10 +9,13 @@ from db.session_manager import session_manager
 async def async_main():
     await session_manager.init_db()
     bob = Cliente(nombre="bob espona", telefono="6282334392")
+    sandy = Cliente(nombre="sandy", telefono="6282345434")
+
     print(bob)
+    print(sandy)
 
     async with session_manager.get_session() as session:
-        session.add(bob)
+        session.add_all([bob, sandy])
         await session.commit()
 
     await session_manager.close()

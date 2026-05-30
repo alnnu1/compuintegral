@@ -27,7 +27,7 @@ class MainWindow(QMainWindow):
         tabla = QTableView()
         
         self.cliente_modelo = ClientesModel()
-        tabla.setModel(self.cliente_modelo)
+        #tabla.setModel(self.cliente_modelo)
         self.setCentralWidget(tabla)
 
     def populate_menubar(self):
