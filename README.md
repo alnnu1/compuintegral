@@ -18,3 +18,4 @@ en este caso directamente en sqlalchemy; Para validación de syntax o que no rea
 - Realizar docstring para sqlalchemy usando el parametro de `doc=''`
 - Docstring en general para clases y funciones
 - Buscar una forma para establacer `nullable=False` para todas las columnas en sqlalchemy
+- Checar el estado de `QAsyncio` para poder usarlo en lugar de `qasync`

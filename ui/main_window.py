@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 
 from PySide6.QtCore import Qt
 from db.models_qt.clientes_model import ClientesModel
+import asyncio
 
 
 class MainWindow(QMainWindow):
@@ -25,9 +26,9 @@ class MainWindow(QMainWindow):
 
         # Temporal
         tabla = QTableView()
-        
+
         self.cliente_modelo = ClientesModel()
-        #tabla.setModel(self.cliente_modelo)
+        tabla.setModel(self.cliente_modelo)
         self.setCentralWidget(tabla)
 
     def populate_menubar(self):
@@ -53,6 +54,13 @@ class MainWindow(QMainWindow):
         dockwidget.setWidget(side_menu)
 
         self.addDockWidget(Qt.LeftDockWidgetArea, dockwidget)
+
+        side_menu.currentItemChanged.connect(
+            lambda item: asyncio.ensure_future(self.sidebar_menu_changed(item)))
+
+    async def sidebar_menu_changed(self, item):
+        print(item.text())
+        await self.cliente_modelo.obtener_clientes()
 
     def populate_toolbar(self):
         dockwidget = QDockWidget()

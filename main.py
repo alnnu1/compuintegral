@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QApplication
 from ui.main_window import MainWindow
-import PySide6.QtAsyncio as QtAsyncio
+import qasync
 import constraints
 
 if __name__ == "__main__":
@@ -15,6 +15,7 @@ if __name__ == "__main__":
     window = MainWindow()
     window.show()
 
-    # Use Qt's implementation of asyncio to run the thread
-    # https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
-    QtAsyncio.run()
+    # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
+    loop = qasync.QEventLoop()
+    with loop:
+        loop.run_forever()
