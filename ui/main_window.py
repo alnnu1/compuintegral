@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QMenu,
     QToolBar,
+    QHeaderView,
     QListWidget,
     QTableView,
 )
@@ -20,15 +21,21 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.showMaximized()
 
+        self.cliente_modelo = ClientesModel()
+
         self.populate_sidebar()
         self.populate_menubar()
         self.populate_toolbar()
 
-        # Temporal
         tabla = QTableView()
-
-        self.cliente_modelo = ClientesModel()
         tabla.setModel(self.cliente_modelo)
+
+        tabla.setAlternatingRowColors(True)
+        tabla.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        tabla.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+ 
         self.setCentralWidget(tabla)
 
     def populate_menubar(self):
@@ -55,11 +62,12 @@ class MainWindow(QMainWindow):
 
         self.addDockWidget(Qt.LeftDockWidgetArea, dockwidget)
 
+        side_menu.setCurrentRow(0)
+
         side_menu.currentItemChanged.connect(
             lambda item: asyncio.ensure_future(self.sidebar_menu_changed(item)))
 
     async def sidebar_menu_changed(self, item):
-        print(item.text())
         await self.cliente_modelo.obtener_clientes()
 
     def populate_toolbar(self):

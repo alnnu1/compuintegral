@@ -14,6 +14,8 @@ class Cliente(Base):
 
     cliente_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     nombre = mapped_column(String(name_lenght), unique=True, nullable=False)
+
+    # TODO: Implement a get property for proper format for phone numbers
     telefono = mapped_column(String(phone_number_lenght), CheckConstraint(
         f"char_length(telefono) = {phone_number_lenght}"), nullable=False)
 

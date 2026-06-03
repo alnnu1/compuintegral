@@ -16,6 +16,7 @@ if __name__ == "__main__":
     window.show()
 
     # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
-    loop = qasync.QEventLoop()
-    with loop:
-        loop.run_forever()
+    event_loop = qasync.QEventLoop()
+
+    with event_loop:
+        event_loop.run_forever()
