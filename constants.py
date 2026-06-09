@@ -1,15 +1,15 @@
-application_name = "Compu-Fácil"
+APPLICATION_NAME = "Compu-Fácil"
 
 # Constants for configuration
-host = "localhost"
-schema = "compufacil"
-
+HOST = "localhost"
+SCHEMA = "compufacil"
 # TEMPORAL USE FOR CREDENTIALS
-user = "aln"
-password = "aln"
+USER = "alo"
+PASSWORD = ""
 
 # Maximum lenght for common full names
-name_lenght = 75
+NAME_LENGHT = 75
 
 # Lenght for phone number information (e.g. 6182234343)
-phone_number_lenght = 10
+PHONE_REGION = "MX"
+PHONE_LENGHT = 10

@@ -2,13 +2,13 @@ from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import select
 from db.session_manager import session_manager
 from db.models.cliente import Cliente
-import qasync
+import asyncio
 
 
 class ClientesModel(QAbstractTableModel):
     def __init__(self):
         super().__init__()
-        qasync.run(self.obtener_clientes())
+        asyncio.run(self.obtener_clientes())
         self.headers = ["Nombre", "Numero de celular"]
 
     def rowCount(self, parent=None):
@@ -26,7 +26,7 @@ class ClientesModel(QAbstractTableModel):
             if col == 0:
                 return cliente.nombre
             elif col == 1:
-                return cliente.telefono
+                return cliente.formatted_phone_number()
         return None
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
@@ -38,9 +38,6 @@ class ClientesModel(QAbstractTableModel):
         return None
 
     async def obtener_clientes(self):
-        # Temporal: inizialize session_manager
-        await session_manager.init_db()
-
         async with session_manager.get_session() as session:
             stmt = select(Cliente)
             result = await session.scalars(stmt)

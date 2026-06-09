@@ -2,3 +2,4 @@ pyside6
 sqlalchemy
 aiomysql
 qasync
+phonenumbers

@@ -5,7 +5,6 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QVBoxLayout,
 )
-from ui.main_window import MainWindow
 
 
 class LoginForm(QDialog):
@@ -36,7 +35,8 @@ class LoginForm(QDialog):
         accept_button = form_buttons.button(QDialogButtonBox.StandardButton.Ok)
         accept_button.setEnabled(False)
 
-        close_button = form_buttons.button(QDialogButtonBox.StandardButton.Close)
+        close_button = form_buttons.button(
+            QDialogButtonBox.StandardButton.Close)
         close_button.clicked.connect(self.close)
 
         layout = QVBoxLayout(self)

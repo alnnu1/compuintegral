@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 
 from PySide6.QtCore import Qt
 from db.models_qt.clientes_model import ClientesModel
+from ui.agregar_cliente_dialog import AgregarClienteDialog
 import asyncio
 
 
@@ -32,15 +33,18 @@ class MainWindow(QMainWindow):
 
         tabla.setAlternatingRowColors(True)
         tabla.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        # Resize to fit the available space
         tabla.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
- 
+        tabla.setSortingEnabled(True)
+
         self.setCentralWidget(tabla)
 
     def populate_menubar(self):
         agregar_submenu = QMenu("Agregar")
-        agregar_submenu.addAction("Cliente")
+        agregar_submenu.addAction(
+                "Cliente", self.agregar_cliente)
         agregar_submenu.addAction("Orden de servicio")
         agregar_submenu.addAction("Equipo")
 
@@ -49,6 +53,15 @@ class MainWindow(QMainWindow):
         menubar.addMenu("Configuración")
 
         self.setMenuBar(menubar)
+
+    def agregar_cliente(self):
+        dlg = AgregarClienteDialog()
+        asyncio.ensure_future(self.wait_up())
+        dlg.exec()
+
+    async def wait_up(self):
+        await asyncio.sleep(2)
+        print(2)
 
     def populate_sidebar(self):
         dockwidget = QDockWidget()
