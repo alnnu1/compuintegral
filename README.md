@@ -1,3 +1,5 @@
+# Compu-Fácil
+
 # Formato de codigo
 
 https://peps.python.org/pep-0008
@@ -17,12 +19,6 @@ en este caso directamente en sqlalchemy; Para validación de syntax o que no rea
 - Realizar un sistema de de autenticación usando el mismo connection string o un servicio externo
 - Realizar docstring para sqlalchemy usando el parametro de `doc=''`
 - Docstring en general para clases y funciones
+- Generar archivos `__init__.py` para poder importar modelos con un solo comando de importación
 - Buscar una forma para establacer `nullable=False` para todas las columnas en sqlalchemy
 - Checar el estado de `QAsyncio` para poder usarlo en lugar de `qasync`
-
-# Modelos
-
-## Clientes
-
-Indica los valores necesarios para agregar clientes siendo su nombre y telefono, el telefono esta formateado
-como '### ### ####' por ahora.

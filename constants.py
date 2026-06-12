@@ -1,9 +1,9 @@
 APPLICATION_NAME = "Compu-Fácil"
-
-# Constants for configuration
-HOST = "localhost"
 SCHEMA = "compufacil"
+
 # TEMPORAL USE FOR CREDENTIALS
+HOST = "localhost"
+PORT = "3306"
 USER = "alo"
 PASSWORD = ""
 

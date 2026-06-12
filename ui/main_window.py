@@ -3,6 +3,7 @@ from PySide6.QtWidgets import (
     QMenuBar,
     QDockWidget,
     QLabel,
+    QDialog,
     QMenu,
     QToolBar,
     QHeaderView,
@@ -14,10 +15,11 @@ from PySide6.QtCore import Qt
 from db.models_qt.clientes_model import ClientesModel
 from ui.agregar_cliente_dialog import AgregarClienteDialog
 import asyncio
+from db.session_manager import session_manager
+from qasync import asyncSlot
 
 
 class MainWindow(QMainWindow):
-
     def __init__(self):
         super().__init__()
         self.showMaximized()
@@ -38,13 +40,15 @@ class MainWindow(QMainWindow):
             QHeaderView.ResizeMode.Stretch
         )
         tabla.setSortingEnabled(True)
-
         self.setCentralWidget(tabla)
+
+        # Obtiene todos los clientes despues de crear la tabla
+        asyncio.ensure_future(self.cliente_modelo.obtener_clientes())
 
     def populate_menubar(self):
         agregar_submenu = QMenu("Agregar")
         agregar_submenu.addAction(
-                "Cliente", self.agregar_cliente)
+            "Cliente", self.dialog_agregar_cliente)
         agregar_submenu.addAction("Orden de servicio")
         agregar_submenu.addAction("Equipo")
 
@@ -54,14 +58,12 @@ class MainWindow(QMainWindow):
 
         self.setMenuBar(menubar)
 
-    def agregar_cliente(self):
+    @asyncSlot()
+    async def dialog_agregar_cliente(self):
         dlg = AgregarClienteDialog()
-        asyncio.ensure_future(self.wait_up())
-        dlg.exec()
-
-    async def wait_up(self):
-        await asyncio.sleep(2)
-        print(2)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            cliente = dlg.obtener_cliente()
+            await self.cliente_modelo.agregar_cliente(cliente)
 
     def populate_sidebar(self):
         dockwidget = QDockWidget()
@@ -76,17 +78,17 @@ class MainWindow(QMainWindow):
         self.addDockWidget(Qt.LeftDockWidgetArea, dockwidget)
 
         side_menu.setCurrentRow(0)
+        side_menu.currentItemChanged.connect(self.sidebar_menu_changed)
 
-        side_menu.currentItemChanged.connect(
-            lambda item: asyncio.ensure_future(self.sidebar_menu_changed(item)))
-
-    async def sidebar_menu_changed(self, item):
+    @asyncSlot()
+    async def sidebar_menu_changed(self):
         await self.cliente_modelo.obtener_clientes()
 
     def populate_toolbar(self):
         dockwidget = QDockWidget()
         toolbar = QToolBar()
-        toolbar.addAction("Agregar")
+        toolbar.addAction("Agregar",
+                          self.dialog_agregar_cliente)
         toolbar.addAction("Modificar")
 
         toolbar.addSeparator()
@@ -98,3 +100,7 @@ class MainWindow(QMainWindow):
 
         dockwidget.setWidget(toolbar)
         self.addDockWidget(Qt.TopDockWidgetArea, dockwidget)
+
+    @asyncSlot()
+    async def close_app(self):
+        await session_manager.close()

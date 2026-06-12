@@ -2,6 +2,7 @@ from PySide6.QtWidgets import QApplication
 from ui.main_window import MainWindow
 from qasync import QEventLoop
 from constants import APPLICATION_NAME
+import asyncio
 
 if __name__ == "__main__":
 
@@ -12,11 +13,14 @@ if __name__ == "__main__":
     QApplication.setOrganizationName(APPLICATION_NAME)
     QApplication.setApplicationName(APPLICATION_NAME)
 
+    # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
+    event_loop = QEventLoop(app)
+    asyncio.set_event_loop(event_loop)
+
     window = MainWindow()
     window.show()
 
-    # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
-    event_loop = QEventLoop()
+    app.aboutToQuit.connect(window.close_app)
 
     with event_loop:
         event_loop.run_forever()

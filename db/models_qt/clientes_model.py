@@ -2,13 +2,12 @@ from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import select
 from db.session_manager import session_manager
 from db.models.cliente import Cliente
-import asyncio
 
 
 class ClientesModel(QAbstractTableModel):
     def __init__(self):
         super().__init__()
-        asyncio.run(self.obtener_clientes())
+        self.clientes = []
         self.headers = ["Nombre", "Numero de celular"]
 
     def rowCount(self, parent=None):
@@ -26,7 +25,7 @@ class ClientesModel(QAbstractTableModel):
             if col == 0:
                 return cliente.nombre
             elif col == 1:
-                return cliente.formatted_phone_number()
+                return cliente.telefono_format
         return None
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
@@ -37,10 +36,20 @@ class ClientesModel(QAbstractTableModel):
                 return self.clientes[section].cliente_id
         return None
 
+    # Obtiene todos los clientes por ahora
     async def obtener_clientes(self):
-        async with session_manager.get_session() as session:
+        self.layoutAboutToBeChanged.emit()
+        async for session in session_manager.get_session():
             stmt = select(Cliente)
             result = await session.scalars(stmt)
             self.clientes = result.all()
+        self.layoutChanged.emit()
 
-        await session_manager.close()
+    async def agregar_cliente(self, cliente: Cliente):
+        async for session in session_manager.get_session():
+            session.add(cliente)
+            await session.commit()
+
+        # Temporal: Es solo para obtener todos los clientes y verificar que
+        # el cliente fue agregado
+        await self.obtener_clientes()

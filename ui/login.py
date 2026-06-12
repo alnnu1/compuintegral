@@ -9,8 +9,6 @@ from PySide6.QtWidgets import (
 
 class LoginForm(QDialog):
 
-    field_maxlenght = 10
-
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Inicio de sesión")
@@ -18,11 +16,11 @@ class LoginForm(QDialog):
         # TODO: Set a fixed or floating window by default
 
         user_field = QLineEdit()
-        user_field.setMaxLength(self.field_maxlenght)
+        user_field.setMaxLength(20)
 
         password_field = QLineEdit()
         password_field.setEchoMode(QLineEdit.EchoMode.Password)
-        password_field.setMaxLength(self.field_maxlenght)
+        password_field.setMaxLength(20)
 
         form_layout = QFormLayout()
         form_layout.addRow("Usuario:", user_field)
