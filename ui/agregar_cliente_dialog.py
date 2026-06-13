@@ -1,29 +1,21 @@
 from db.models.cliente import Cliente
 from PySide6.QtWidgets import (
-    QDialog, QFormLayout, QLineEdit, QVBoxLayout, QDialogButtonBox)
-from constants import NAME_LENGHT, PHONE_LENGHT
-import phonenumbers
+    QDialog,
+    QFormLayout,
+    QVBoxLayout,
+    QDialogButtonBox,
+)
+from ui.cliente_widget import ClienteWidget
 
 
 class AgregarClienteDialog(QDialog):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Agregar cliente")
-
         layout = QVBoxLayout(self)
-        form_layout = QFormLayout()
 
-        self.nombre = QLineEdit()
-        self.nombre.setMaxLength(NAME_LENGHT)
-        form_layout.addRow("Nombre:", self.nombre)
-
-        self.telefono = QLineEdit()
-        # Show the format for phone numbers
-        self.telefono.setPlaceholderText('##########')
-        self.telefono.setMaxLength(PHONE_LENGHT)
-        form_layout.addRow("Numero de celular:", self.telefono)
-
-        layout.addLayout(form_layout)
+        self.cliente_widget = ClienteWidget()
+        layout.addWidget(self.cliente_widget)
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
@@ -38,7 +30,7 @@ class AgregarClienteDialog(QDialog):
 
     def obtener_cliente(self):
         cliente = Cliente(
-            nombre=self.nombre.text(),
-            telefono=self.telefono.text()
+            nombre=self.cliente_widget.nombre,
+            telefono=self.cliente_widget.telefono,
         )
         return cliente

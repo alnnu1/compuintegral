@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     create_async_engine,
 )
-from constants import HOST, SCHEMA, USER, PASSWORD
+from constants import HOST, PORT, SCHEMA, USER, PASSWORD
 
 # TODO: Create a __init__.py file to pass the global
 # session_manager as import db.session_manager
@@ -13,14 +13,15 @@ from constants import HOST, SCHEMA, USER, PASSWORD
 
 
 class SessionManager:
-
     def __init__(self):
         self.engine: AsyncEngine = None
         self.async_session: async_sessionmaker[AsyncSession] = None
 
+        # Temporal: Only using the credentials from constants.py
         url_object = URL.create(
             "mariadb+aiomysql",
             username=USER,
+            port=PORT,
             password=PASSWORD,
             host=HOST,
             database=SCHEMA,

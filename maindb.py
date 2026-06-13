@@ -7,8 +7,6 @@ from faker import Faker
 from db.session_manager import session_manager
 from db.models.base import Base
 
-# Approach to create a table and insert a field
-
 
 async def async_main():
     # Usar el locale de Mexico

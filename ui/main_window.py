@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 from db.models_qt.clientes_model import ClientesModel
 from ui.agregar_cliente_dialog import AgregarClienteDialog
+from ui.agregar_orden_dialog import AgregarOrdenDialog
 import asyncio
 from db.session_manager import session_manager
 from qasync import asyncSlot
@@ -30,17 +31,17 @@ class MainWindow(QMainWindow):
         self.populate_menubar()
         self.populate_toolbar()
 
-        tabla = QTableView()
-        tabla.setModel(self.cliente_modelo)
+        table = QTableView()
+        table.setModel(self.cliente_modelo)
 
-        tabla.setAlternatingRowColors(True)
-        tabla.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        table.setAlternatingRowColors(True)
+        table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         # Resize to fit the available space
-        tabla.horizontalHeader().setSectionResizeMode(
+        table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
-        tabla.setSortingEnabled(True)
-        self.setCentralWidget(tabla)
+        table.setSortingEnabled(True)
+        self.setCentralWidget(table)
 
         # Obtiene todos los clientes despues de crear la tabla
         asyncio.ensure_future(self.cliente_modelo.obtener_clientes())
@@ -49,14 +50,18 @@ class MainWindow(QMainWindow):
         agregar_submenu = QMenu("Agregar")
         agregar_submenu.addAction(
             "Cliente", self.dialog_agregar_cliente)
-        agregar_submenu.addAction("Orden de servicio")
-        agregar_submenu.addAction("Equipo")
+        agregar_submenu.addAction("Orden de servicio", self.dialog_agregar_orden)
 
         menubar = QMenuBar()
         menubar.addMenu(agregar_submenu)
         menubar.addMenu("Configuración")
 
         self.setMenuBar(menubar)
+
+    def dialog_agregar_orden(self):
+        dlg = AgregarOrdenDialog()
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            pass
 
     @asyncSlot()
     async def dialog_agregar_cliente(self):
