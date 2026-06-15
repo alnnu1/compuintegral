@@ -3,6 +3,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, ForeignKey
 from db.models.base import Base
 from db.models.cliente import Cliente
+from constants import DESCRIPTION_LENGHT
+from .marca import Marca
+from .tipo_dispositivo import TipoDispositivo
 
 
 class Equipo(Base):
@@ -31,7 +34,7 @@ class Equipo(Base):
     marca: Mapped[Marca] = relationship()
 
     # Nullable by default, the limit string can be a constant
-    descripcion: Mapped[Optional[str]] = mapped_column(String(200))
+    descripcion: Mapped[Optional[str]] = mapped_column(String(DESCRIPTION_LENGHT))
 
     def __repr__(self):
         return f"""Equipo(

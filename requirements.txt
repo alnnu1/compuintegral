@@ -1,7 +1,0 @@
-pyside6
-sqlalchemy
-aiomysql
-qasync
-phonenumbers
-faker
-pytest

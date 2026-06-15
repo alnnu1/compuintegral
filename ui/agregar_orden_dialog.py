@@ -1,26 +1,34 @@
-from db.models.cliente import Cliente
 from PySide6.QtWidgets import (
     QDialog,
-    QFormLayout,
+    QLabel,
     QLineEdit,
+    QComboBox,
+    QFormLayout,
     QVBoxLayout,
+    QGridLayout,
+    QTextEdit,
     QDialogButtonBox,
     QGroupBox
 )
 from ui.cliente_widget import ClienteWidget
+from db.models_qt.tipos_dispositivo_model import TiposDipositivoModel
+import asyncio
+
 
 class AgregarOrdenDialog(QDialog):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Agregar Orden de servicio")
+        self.setWindowTitle("Agregar orden de servicio")
         layout = QVBoxLayout(self)
 
-        layout_cliente = QVBoxLayout()
-        self.cliente_widget = ClienteWidget()
-        layout_cliente.addWidget(self.cliente_widget)
+        self.populate_cliente()
+        self.populate_equipo()
 
-        groupbox_cliente = QGroupBox("Información del cliente")
-        groupbox_cliente.setLayout(layout_cliente)
+        layout_orden = QFormLayout()
+        groupbox_orden = QGroupBox("Orden de servicio")
+
+        orden_descripcion_text = QTextEdit()
+        layout_orden.addRow("Descripción:", orden_descripcion_text)
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
@@ -28,8 +36,42 @@ class AgregarOrdenDialog(QDialog):
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
 
-        layout.addWidget(groupbox_cliente)
+        groupbox_orden.setLayout(layout_orden)
+
+        layout.addWidget(self.groupbox_cliente)
+        layout.addWidget(self.groupbox_equipo)
+        layout.addWidget(groupbox_orden)
         layout.addWidget(buttons)
+
+    def populate_cliente(self):
+        self.cliente_widget = ClienteWidget()
+
+        layout_cliente = QVBoxLayout()
+        layout_cliente.addWidget(self.cliente_widget)
+
+        self.groupbox_cliente = QGroupBox("Información del cliente")
+        self.groupbox_cliente.setLayout(layout_cliente)
+
+    def populate_equipo(self):
+        layout_equipo = QFormLayout()
+
+        tipo_dispositivo_combobox = QComboBox()
+        tipo_dispositivo_model = TiposDipositivoModel()
+        asyncio.ensure_future(
+            tipo_dispositivo_model.obtener_tipos_dispositivo())
+
+        tipo_dispositivo_combobox.setModel(tipo_dispositivo_model)
+
+        marca_combobox = QComboBox()
+        equipo_descripcion_text = QTextEdit()
+
+        layout_equipo.addRow("Tipo de dispositivo:", tipo_dispositivo_combobox)
+        layout_equipo.addRow("Marca del equipo:", marca_combobox)
+        layout_equipo.addRow("Descripción (opcional):",
+                             equipo_descripcion_text)
+
+        self.groupbox_equipo = QGroupBox("Información del equipo")
+        self.groupbox_equipo.setLayout(layout_equipo)
 
     def accept(self):
         super().accept()

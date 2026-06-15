@@ -22,3 +22,4 @@ en este caso directamente en sqlalchemy; Para validación de syntax o que no rea
 - Generar archivos `__init__.py` para poder importar modelos con un solo comando de importación
 - Buscar una forma para establacer `nullable=False` para todas las columnas en sqlalchemy
 - Checar el estado de `QAsyncio` para poder usarlo en lugar de `qasync`
+- Ver como usar `typing` para anotar funciones

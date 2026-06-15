@@ -3,6 +3,7 @@ from sqlalchemy import String, ForeignKey, DateTime, func
 from db.models.base import Base
 from db.models.cliente import Cliente
 from db.models.equipo import Equipo
+from constants import DESCRIPTION_LENGHT
 
 
 class Orden(Base):
@@ -32,7 +33,7 @@ class Orden(Base):
         DateTime, server_default=func.now(), nullable=False)
 
     # Descripcion detallando los detalles erroneos del equipo
-    descripcion = mapped_column(String(200), nullable=False)
+    descripcion = mapped_column(String(DESCRIPTION_LENGHT), nullable=False)
 
     def __repr__(self):
         pass

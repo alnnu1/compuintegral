@@ -1,0 +1,14 @@
+[project]
+name = "compufacil"
+version = "0.1.0"
+description = "Sistema para Compu-Fácil usando pyside6"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiomysql>=0.3.2",
+    "faker>=40.23.0",
+    "phonenumbers>=9.0.32",
+    "pyside6>=6.11.1",
+    "qasync>=0.28.0",
+    "sqlalchemy>=2.0.50",
+]

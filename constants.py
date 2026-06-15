@@ -8,7 +8,10 @@ USER = "alo"
 PASSWORD = ""
 
 # Maximum lenght for common full names
-NAME_LENGHT = 75
+NAME_LENGHT = 50
+
+# Maximum lenght for descriptions
+DESCRIPTION_LENGHT = 200
 
 # Lenght for phone number information (e.g. 6182234343)
 PHONE_REGION = "MX"
