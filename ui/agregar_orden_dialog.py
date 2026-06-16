@@ -8,10 +8,11 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QTextEdit,
     QDialogButtonBox,
-    QGroupBox
+    QGroupBox,
 )
 from ui.cliente_widget import ClienteWidget
 from db.models_qt.tipos_dispositivo_model import TiposDipositivoModel
+from db.models_qt.marcas_model import MarcasModel
 import asyncio
 
 
@@ -31,7 +32,8 @@ class AgregarOrdenDialog(QDialog):
         layout_orden.addRow("Descripción:", orden_descripcion_text)
 
         buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+            QDialogButtonBox.StandardButton.Ok
+            | QDialogButtonBox.StandardButton.Cancel
         )
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
@@ -57,18 +59,26 @@ class AgregarOrdenDialog(QDialog):
 
         tipo_dispositivo_combobox = QComboBox()
         tipo_dispositivo_model = TiposDipositivoModel()
-        asyncio.ensure_future(
-            tipo_dispositivo_model.obtener_tipos_dispositivo())
-
-        tipo_dispositivo_combobox.setModel(tipo_dispositivo_model)
 
         marca_combobox = QComboBox()
+        marca_model = MarcasModel()
+
+        # The item's in the combobox gets updated once the model updates
+        asyncio.ensure_future(
+            tipo_dispositivo_model.obtener_tipos_dispositivo()
+        )
+        asyncio.ensure_future(marca_model.obtener_marcas())
+
+        tipo_dispositivo_combobox.setModel(tipo_dispositivo_model)
+        marca_combobox.setModel(marca_model)
+
         equipo_descripcion_text = QTextEdit()
 
         layout_equipo.addRow("Tipo de dispositivo:", tipo_dispositivo_combobox)
         layout_equipo.addRow("Marca del equipo:", marca_combobox)
-        layout_equipo.addRow("Descripción (opcional):",
-                             equipo_descripcion_text)
+        layout_equipo.addRow(
+            "Descripción (opcional):", equipo_descripcion_text
+        )
 
         self.groupbox_equipo = QGroupBox("Información del equipo")
         self.groupbox_equipo.setLayout(layout_equipo)

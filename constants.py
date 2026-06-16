@@ -1,11 +1,20 @@
 APPLICATION_NAME = "Compu-Fácil"
-SCHEMA = "compufacil"
 
-# TEMPORAL USE FOR CREDENTIALS
-HOST = "localhost"
-PORT = "3306"
-USER = "alo"
-PASSWORD = ""
+# Enviroment variables keys
+COMPUFACIL_HOST = "COMPUFACIL_HOST"
+COMPUFACIL_PORT = "COMPUFACIL_PORT"
+COMPUFACIL_USER = "COMPUFACIL_USER"
+COMPUFACIL_PASSWORD = "COMPUFACIL_PASSWORD"
+COMPUFACIL_SCHEMA = "COMPUFACIL_SCHEMA"
+
+DRIVER_NAME = "mariadb+aiomysql"
+
+# Default environment variables values
+DEFAULT_HOST = "localhost"
+DEFAULT_PORT = "3306"
+DEFAULT_USER = "root"
+DEFAULT_PASSWORD = "root"
+DEFAULT_SCHEMA = "compufacil"
 
 # Maximum lenght for common full names
 NAME_LENGHT = 50

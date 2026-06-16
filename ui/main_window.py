@@ -48,9 +48,10 @@ class MainWindow(QMainWindow):
 
     def populate_menubar(self):
         agregar_submenu = QMenu("Agregar")
+        agregar_submenu.addAction("Cliente", self.dialog_agregar_cliente)
         agregar_submenu.addAction(
-            "Cliente", self.dialog_agregar_cliente)
-        agregar_submenu.addAction("Orden de servicio", self.dialog_agregar_orden)
+            "Orden de servicio", self.dialog_agregar_orden
+        )
 
         menubar = QMenuBar()
         menubar.addMenu(agregar_submenu)
@@ -92,8 +93,7 @@ class MainWindow(QMainWindow):
     def populate_toolbar(self):
         dockwidget = QDockWidget()
         toolbar = QToolBar()
-        toolbar.addAction("Agregar",
-                          self.dialog_agregar_cliente)
+        toolbar.addAction("Agregar", self.dialog_agregar_cliente)
         toolbar.addAction("Modificar")
 
         toolbar.addSeparator()

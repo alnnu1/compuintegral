@@ -11,6 +11,7 @@ class Cliente(Base):
     Un cliente es la base de una entidad, puede ser una persona o empresa,
     de este modelo deriva el modelo de empleados.
     """
+
     __tablename__ = "clientes"
 
     def __init__(self, nombre: str, telefono: str):
@@ -18,18 +19,23 @@ class Cliente(Base):
         self.telefono = telefono
 
     cliente_id: Mapped[int] = mapped_column(
-        primary_key=True, autoincrement=True)
+        primary_key=True, autoincrement=True
+    )
     nombre = mapped_column(String(NAME_LENGHT), unique=True, nullable=False)
-    telefono = mapped_column(String(PHONE_LENGHT), CheckConstraint(
-        f"char_length(telefono) = {PHONE_LENGHT}"), nullable=False)
+    telefono = mapped_column(
+        String(PHONE_LENGHT),
+        CheckConstraint(f"char_length(telefono) = {PHONE_LENGHT}"),
+        nullable=False,
+    )
 
     @property
     def telefono_format(self):
         numero = phonenumbers.parse(self.telefono, PHONE_REGION)
         # El numero de telefono se formate así: ### ### #####
         # pero tambien puede ser formateado así: (###)###-####
-        return phonenumbers.format_number(numero,
-                                          phonenumbers.PhoneNumberFormat.NATIONAL)
+        return phonenumbers.format_number(
+            numero, phonenumbers.PhoneNumberFormat.NATIONAL
+        )
 
     def __repr__(self):
         return f"Cliente(cliente_id={self.cliente_id}, nombre={self.nombre}, telefono={self.telefono_format})"

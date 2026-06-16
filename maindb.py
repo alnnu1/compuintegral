@@ -22,8 +22,7 @@ async def async_main():
             # Faker doesnt allow to create phone numbers with specific format
             nombre = fake.name()
             telefono = mexico_fake_phone_number(fake)
-            clientes.append(Cliente(nombre=nombre,
-                                telefono=telefono))
+            clientes.append(Cliente(nombre=nombre, telefono=telefono))
         session.add_all(clientes)
         await session.commit()
 
@@ -31,7 +30,7 @@ async def async_main():
 
 
 def mexico_fake_phone_number(faker):
-    return f'618{faker.msisdn()[6:]}'
+    return f"618{faker.msisdn()[6:]}"
 
 
 asyncio.run(async_main())

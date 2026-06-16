@@ -8,7 +8,6 @@ from PySide6.QtWidgets import (
 
 
 class LoginForm(QDialog):
-
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Inicio de sesión")
@@ -27,14 +26,16 @@ class LoginForm(QDialog):
         form_layout.addRow("Contraseña:", password_field)
 
         form_buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Close | QDialogButtonBox.StandardButton.Ok
+            QDialogButtonBox.StandardButton.Close
+            | QDialogButtonBox.StandardButton.Ok
         )
 
         accept_button = form_buttons.button(QDialogButtonBox.StandardButton.Ok)
         accept_button.setEnabled(False)
 
         close_button = form_buttons.button(
-            QDialogButtonBox.StandardButton.Close)
+            QDialogButtonBox.StandardButton.Close
+        )
         close_button.clicked.connect(self.close)
 
         layout = QVBoxLayout(self)

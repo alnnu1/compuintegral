@@ -12,25 +12,24 @@ class Orden(Base):
     en cuestión, tambien presenta una descripción de la orden y su estado
     presente, ya sea entregado, o en espera.
     """
+
     __tablename__ = "ordenes"
 
     def __init__(self):
         pass
 
-    orden_id: Mapped[int] = mapped_column(
-        primary_key=True, autoincrement=True)
+    orden_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
-    cliente_id: Mapped[int] = mapped_column(
-        ForeignKey("clientes.cliente_id"))
+    cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
     cliente: Mapped[Cliente] = relationship()
 
-    equipo_id: Mapped[int] = mapped_column(
-        ForeignKey("equipos.equipo_id"))
+    equipo_id: Mapped[int] = mapped_column(ForeignKey("equipos.equipo_id"))
     equipo: Mapped[Equipo] = relationship()
 
     # Ver porque user func.now() en lugar de localmente
     fecha_ingreso: Mapped[DateTime] = mapped_column(
-        DateTime, server_default=func.now(), nullable=False)
+        DateTime, server_default=func.now(), nullable=False
+    )
 
     # Descripcion detallando los detalles erroneos del equipo
     descripcion = mapped_column(String(DESCRIPTION_LENGHT), nullable=False)

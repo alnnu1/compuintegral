@@ -5,7 +5,6 @@ from constants import APPLICATION_NAME
 import asyncio
 
 if __name__ == "__main__":
-
     app = QApplication()
 
     # TODO: Check if display name is set only using setApplicationName()
