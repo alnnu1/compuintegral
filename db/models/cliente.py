@@ -2,7 +2,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import String, CheckConstraint
 import phonenumbers
 
-from db.models.base import Base
+from .base import Base
 from constants import NAME_LENGHT, PHONE_LENGHT, PHONE_REGION
 
 

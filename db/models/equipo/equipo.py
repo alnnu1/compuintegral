@@ -1,9 +1,9 @@
 from typing import Optional
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, ForeignKey
-from db.models.base import Base
-from db.models.cliente import Cliente
 from constants import DESCRIPTION_LENGHT
+from ..base import Base
+from ..cliente import Cliente
 from .marca import Marca
 from .tipo_dispositivo import TipoDispositivo
 
