@@ -1,11 +1,14 @@
-from typing import Optional
+from typing import Optional, TYPE_CHECKING
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, ForeignKey
 from constants import DESCRIPTION_LENGHT
 from ..base import Base
-from ..cliente import Cliente
 from .marca import Marca
 from .tipo_dispositivo import TipoDispositivo
+
+# To avoid errors when displaying the file
+if TYPE_CHECKING:
+    from ..cliente import Cliente
 
 
 class Equipo(Base):
@@ -17,19 +20,15 @@ class Equipo(Base):
 
     __tablename__ = "equipos"
 
-    def __init__(
-        self,
-        cliente_id: Cliente.cliente_id,
-        tipo_dispositivo_id: TipoDispositivo.tipo_dispositivo_id,
-        marca_id: Marca.marca_id,
-        descripcion: Optional[str] = None,
-    ):
+    def __init__(self):
         pass
 
     equipo_id: Mapped[int] = mapped_column(
         primary_key=True, autoincrement=True
     )
+
     cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
+    propietario: Mapped[Cliente] = relationship(back_populates="equipos")
 
     tipo_dispositivo_id: Mapped[int] = mapped_column(
         ForeignKey("tipos_dispositivo.tipo_dispositivo_id")
@@ -45,7 +44,10 @@ class Equipo(Base):
     )
 
     def __repr__(self):
-        return f"""Equipo(
-        equipo_id: {self.equipo_id},
-        cliente_id: {self.cliente_id},
-        )"""
+        return f"""
+        Equipo(
+            equipo_id: {self.equipo_id},
+            cliente_id: {self.cliente_id},
+            tipos_dispositivo: {self.tipo_dispositivo.nombre},
+            marca: {self.marca.nombre})
+        """

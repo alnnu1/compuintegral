@@ -1,9 +1,11 @@
-from sqlalchemy.orm import Mapped, mapped_column
+from typing import List
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, CheckConstraint
 import phonenumbers
 
-from .base import Base
 from constants import NAME_LENGHT, PHONE_LENGHT, PHONE_REGION
+from .base import Base
+from .equipo import Equipo
 
 
 class Cliente(Base):
@@ -27,6 +29,8 @@ class Cliente(Base):
         CheckConstraint(f"char_length(telefono) = {PHONE_LENGHT}"),
         nullable=False,
     )
+
+    equipos: Mapped[List[Equipo]] = relationship(back_populates="propietario")
 
     @property
     def telefono_format(self):

@@ -1,7 +1,6 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, ForeignKey, DateTime, func
 from .base import Base
-from .cliente import Cliente
 from db.models.equipo import Equipo
 from constants import DESCRIPTION_LENGHT
 
@@ -19,9 +18,6 @@ class Orden(Base):
         pass
 
     orden_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-
-    cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
-    cliente: Mapped[Cliente] = relationship()
 
     equipo_id: Mapped[int] = mapped_column(ForeignKey("equipos.equipo_id"))
     equipo: Mapped[Equipo] = relationship()
