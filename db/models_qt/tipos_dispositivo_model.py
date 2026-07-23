@@ -1,7 +1,8 @@
 from PySide6.QtCore import QAbstractListModel, Qt
 from sqlalchemy import select
-from db.session_manager import session_manager
+
 from db.models.equipo import TipoDispositivo
+from db.session_manager import session_manager
 
 
 class TiposDipositivoModel(QAbstractListModel):

@@ -1,7 +1,10 @@
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
+
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, ForeignKey
+
 from constants import DESCRIPTION_LENGHT
+
 from ..base import Base
 from .marca import Marca
 from .tipo_dispositivo import TipoDispositivo
@@ -23,9 +26,7 @@ class Equipo(Base):
     def __init__(self):
         pass
 
-    equipo_id: Mapped[int] = mapped_column(
-        primary_key=True, autoincrement=True
-    )
+    equipo_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
     propietario: Mapped[Cliente] = relationship(back_populates="equipos")
@@ -39,9 +40,7 @@ class Equipo(Base):
     marca: Mapped[Marca] = relationship()
 
     # Nullable by default, the limit string can be a constant
-    descripcion: Mapped[Optional[str]] = mapped_column(
-        String(DESCRIPTION_LENGHT)
-    )
+    descripcion: Mapped[Optional[str]] = mapped_column(String(DESCRIPTION_LENGHT))
 
     def __repr__(self):
         return f"""

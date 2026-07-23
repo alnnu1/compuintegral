@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     create_async_engine,
 )
+
 from utils.config import url
 
 # TODO: Create a __init__.py file to pass the global

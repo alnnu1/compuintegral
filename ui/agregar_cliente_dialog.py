@@ -1,11 +1,11 @@
-from db.models.cliente import Cliente
 from PySide6.QtWidgets import (
     QDialog,
-    QFormLayout,
-    QVBoxLayout,
     QDialogButtonBox,
+    QVBoxLayout,
 )
-from ui.cliente_widget import ClienteWidget
+
+from db.models.cliente import Cliente
+from ui.widgets.cliente_widget import ClienteWidget
 
 
 class AgregarClienteDialog(QDialog):
@@ -18,8 +18,7 @@ class AgregarClienteDialog(QDialog):
         layout.addWidget(self.cliente_widget)
 
         buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok
-            | QDialogButtonBox.StandardButton.Cancel
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         )
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)

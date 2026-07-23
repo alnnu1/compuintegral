@@ -1,11 +1,11 @@
 # Test file for testing the funtionality of the database
-from db.models.cliente import Cliente
-import db.models.equipo
-from db.models.orden import Orden
 import asyncio
+
 from faker import Faker
-from db.session_manager import session_manager
+
 from db.models.base import Base
+from db.models.cliente import Cliente
+from db.session_manager import session_manager
 
 
 async def async_main():

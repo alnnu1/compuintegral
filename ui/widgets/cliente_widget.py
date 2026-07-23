@@ -1,4 +1,5 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QLineEdit, QFormLayout
+from PySide6.QtWidgets import QFormLayout, QLineEdit, QWidget
+
 from constants import NAME_LENGHT, PHONE_LENGHT
 
 

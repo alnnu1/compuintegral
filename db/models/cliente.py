@@ -1,9 +1,11 @@
 from typing import List
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, CheckConstraint
+
 import phonenumbers
+from sqlalchemy import CheckConstraint, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from constants import NAME_LENGHT, PHONE_LENGHT, PHONE_REGION
+
 from .base import Base
 from .equipo import Equipo
 
@@ -20,9 +22,7 @@ class Cliente(Base):
         self.nombre = nombre
         self.telefono = telefono
 
-    cliente_id: Mapped[int] = mapped_column(
-        primary_key=True, autoincrement=True
-    )
+    cliente_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     nombre = mapped_column(String(NAME_LENGHT), unique=True, nullable=False)
     telefono = mapped_column(
         String(PHONE_LENGHT),

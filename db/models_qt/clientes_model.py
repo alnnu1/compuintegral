@@ -1,7 +1,8 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import select
-from db.session_manager import session_manager
+
 from db.models.cliente import Cliente
+from db.session_manager import session_manager
 
 
 class ClientesModel(QAbstractTableModel):
@@ -28,9 +29,7 @@ class ClientesModel(QAbstractTableModel):
                 return cliente.telefono_format
         return None
 
-    def headerData(
-        self, section, orientation, role=Qt.ItemDataRole.DisplayRole
-    ):
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         if role == Qt.ItemDataRole.DisplayRole:
             if orientation == Qt.Orientation.Horizontal:
                 return self.headers[section]

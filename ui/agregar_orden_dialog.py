@@ -1,19 +1,19 @@
+import asyncio
+
 from PySide6.QtWidgets import (
     QDialog,
-    QLabel,
-    QLineEdit,
-    QComboBox,
-    QFormLayout,
-    QVBoxLayout,
-    QGridLayout,
-    QTextEdit,
     QDialogButtonBox,
+    QFormLayout,
     QGroupBox,
+    QInputDialog,
+    QTextEdit,
+    QVBoxLayout,
 )
-from ui.cliente_widget import ClienteWidget
-from db.models_qt.tipos_dispositivo_model import TiposDipositivoModel
+
 from db.models_qt.marcas_model import MarcasModel
-import asyncio
+from db.models_qt.tipos_dispositivo_model import TiposDipositivoModel
+from ui.widgets.cliente_widget import ClienteWidget
+from ui.widgets.combobox_add import ComboBoxAddButton
 
 
 class AgregarOrdenDialog(QDialog):
@@ -32,10 +32,9 @@ class AgregarOrdenDialog(QDialog):
         layout_orden.addRow("Descripción:", orden_descripcion_text)
 
         buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok
-            | QDialogButtonBox.StandardButton.Cancel
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         )
-        buttons.accepted.connect(self.accept)
+
         buttons.rejected.connect(self.reject)
 
         groupbox_orden.setLayout(layout_orden)
@@ -57,31 +56,46 @@ class AgregarOrdenDialog(QDialog):
     def populate_equipo(self):
         layout_equipo = QFormLayout()
 
-        tipo_dispositivo_combobox = QComboBox()
+        tipo_dispositivo_combobox = ComboBoxAddButton()
         tipo_dispositivo_model = TiposDipositivoModel()
+        tipo_dispositivo_combobox.add_button.clicked.connect(
+            self.agregar_tipo_dispositivo
+        )
 
-        marca_combobox = QComboBox()
+        marca_combobox = ComboBoxAddButton()
         marca_model = MarcasModel()
 
-        # The item's in the combobox gets updated once the model updates
-        asyncio.ensure_future(
-            tipo_dispositivo_model.obtener_tipos_dispositivo()
-        )
+        # The items in the combobox gets updated once the model updates
+        asyncio.ensure_future(tipo_dispositivo_model.obtener_tipos_dispositivo())
         asyncio.ensure_future(marca_model.obtener_marcas())
 
-        tipo_dispositivo_combobox.setModel(tipo_dispositivo_model)
-        marca_combobox.setModel(marca_model)
+        tipo_dispositivo_combobox.combobox.setModel(tipo_dispositivo_model)
+        marca_combobox.combobox.setModel(marca_model)
 
         equipo_descripcion_text = QTextEdit()
 
         layout_equipo.addRow("Tipo de dispositivo:", tipo_dispositivo_combobox)
         layout_equipo.addRow("Marca del equipo:", marca_combobox)
+
+        # TODO: Figure out how to make the text wrap
         layout_equipo.addRow(
-            "Descripción (opcional):", equipo_descripcion_text
+            "Descripción del \nequipo (opcional):", equipo_descripcion_text
         )
 
         self.groupbox_equipo = QGroupBox("Información del equipo")
         self.groupbox_equipo.setLayout(layout_equipo)
+
+    def agregar_tipo_dispositivo(self):
+        text, ok = QInputDialog.getText(
+            self,
+            "Agregar un Tipo de Dispositivo",
+            "Ingrese un nuevo tipo de dispositivo:",
+        )
+
+        new_tipo_dispositivo = text.strip()
+
+        if ok and new_tipo_dispositivo:
+            asyncio.ensure_future()
 
     def accept(self):
         super().accept()

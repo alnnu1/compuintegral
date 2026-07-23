@@ -1,7 +1,4 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
-from sqlalchemy import select
-from db.session_manager import session_manager
-from db.models.orden import Orden
 
 
 class OrdenesModel(QAbstractTableModel):
@@ -28,5 +25,3 @@ class OrdenesModel(QAbstractTableModel):
             else:
                 return self.ordenes[section].orden_id
         return None
-
-    def

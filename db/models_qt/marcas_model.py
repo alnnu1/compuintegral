@@ -1,8 +1,9 @@
 # It's the same functions for the TiposDispositivoModel
 from PySide6.QtCore import QAbstractListModel, Qt
 from sqlalchemy import select
-from db.session_manager import session_manager
+
 from db.models.equipo import Marca
+from db.session_manager import session_manager
 
 
 class MarcasModel(QAbstractListModel):

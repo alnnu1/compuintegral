@@ -1,17 +1,19 @@
-from dotenv import load_dotenv, find_dotenv
-from sqlalchemy import URL
 import os
+
+from dotenv import find_dotenv, load_dotenv
+from sqlalchemy import URL
+
 from constants import (
     COMPUFACIL_HOST,
-    COMPUFACIL_PORT,
-    COMPUFACIL_USER,
     COMPUFACIL_PASSWORD,
+    COMPUFACIL_PORT,
     COMPUFACIL_SCHEMA,
+    COMPUFACIL_USER,
     DEFAULT_HOST,
-    DEFAULT_PORT,
-    DEFAULT_USER,
     DEFAULT_PASSWORD,
+    DEFAULT_PORT,
     DEFAULT_SCHEMA,
+    DEFAULT_USER,
     DRIVER_NAME,
 )
 

@@ -1,8 +1,10 @@
+from sqlalchemy import DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, ForeignKey, DateTime, func
-from .base import Base
-from db.models.equipo import Equipo
+
 from constants import DESCRIPTION_LENGHT
+from db.models.equipo import Equipo
+
+from .base import Base
 
 
 class Orden(Base):

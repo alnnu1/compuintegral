@@ -1,23 +1,25 @@
-from PySide6.QtWidgets import (
-    QMainWindow,
-    QMenuBar,
-    QDockWidget,
-    QLabel,
-    QDialog,
-    QMenu,
-    QToolBar,
-    QHeaderView,
-    QListWidget,
-    QTableView,
-)
+# Try to seperate as best as possible the main window file
+import asyncio
 
 from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QDialog,
+    QDockWidget,
+    QHeaderView,
+    QLabel,
+    QListWidget,
+    QMainWindow,
+    QMenu,
+    QMenuBar,
+    QTableView,
+    QToolBar,
+)
+from qasync import asyncSlot
+
 from db.models_qt.clientes_model import ClientesModel
+from db.session_manager import session_manager
 from ui.agregar_cliente_dialog import AgregarClienteDialog
 from ui.agregar_orden_dialog import AgregarOrdenDialog
-import asyncio
-from db.session_manager import session_manager
-from qasync import asyncSlot
 
 
 class MainWindow(QMainWindow):
@@ -37,9 +39,7 @@ class MainWindow(QMainWindow):
         table.setAlternatingRowColors(True)
         table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         # Resize to fit the available space
-        table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
-        )
+        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         table.setSortingEnabled(True)
         self.setCentralWidget(table)
 
@@ -49,9 +49,7 @@ class MainWindow(QMainWindow):
     def populate_menubar(self):
         agregar_submenu = QMenu("Agregar")
         agregar_submenu.addAction("Cliente", self.dialog_agregar_cliente)
-        agregar_submenu.addAction(
-            "Orden de servicio", self.dialog_agregar_orden
-        )
+        agregar_submenu.addAction("Orden de servicio", self.dialog_agregar_orden)
 
         menubar = QMenuBar()
         menubar.addMenu(agregar_submenu)
