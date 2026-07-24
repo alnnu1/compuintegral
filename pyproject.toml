@@ -9,13 +9,11 @@ dependencies = [
     "phonenumbers>=9.0.32",
     "pyside6>=6.11.1",
     "python-dotenv>=1.2.2",
-    "qasync>=0.28.0",
     "sqlalchemy>=2.0.50",
 ]
 
 [dependency-groups]
 dev = [
-    "faker>=40.23.0",
     "nuitka>=4.1.2",
     "patchelf>=0.17.2.4",
 ]
