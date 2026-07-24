@@ -1,8 +1,8 @@
 from PySide6.QtCore import QAbstractListModel, Qt
 from sqlalchemy import select
 
-from db.models.equipo import TipoDispositivo
-from db.session_manager import session_manager
+from ...models.equipo import TipoDispositivo
+from ...session_manager import session_manager
 
 
 class TiposDipositivoModel(QAbstractListModel):
@@ -16,6 +16,7 @@ class TiposDipositivoModel(QAbstractListModel):
     def data(self, index, role=Qt.ItemDataRole.DisplayRole):
         if not index.isValid():
             return None
+
         tipo_dispositivo = self.tipos_dispositivo[index.row()]
 
         if role == Qt.ItemDataRole.DisplayRole:
@@ -24,7 +25,22 @@ class TiposDipositivoModel(QAbstractListModel):
         return None
 
     async def obtener_tipos_dispositivo(self):
+        self.layoutAboutToBeChanged.emit()
+
         async for session in session_manager.get_session():
             stmt = select(TipoDispositivo)
             result = await session.scalars(stmt)
             self.tipos_dispositivo = result.all()
+
+        self.layoutChanged.emit()
+
+    async def agregar_tipo_dispositivo(self, nombre):
+        self.layoutAboutToBeChanged.emit()
+        tipo_dispositivo = TipoDispositivo(nombre)
+
+        async for session in session_manager.get_session():
+            session.add(tipo_dispositivo)
+            await session.commit()
+
+        self.tipos_dispositivo.append(tipo_dispositivo)
+        self.layoutChanged.emit()

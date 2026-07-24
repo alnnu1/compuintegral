@@ -30,7 +30,7 @@ class Orden(Base):
     )
 
     # Description describing the fault's that the device have or may have
-    descripcion = mapped_column(String(DESCRIPTION_LENGHT), nullable=False)
+    problema = mapped_column(String(DESCRIPTION_LENGHT), nullable=False)
 
     def __repr__(self):
         pass

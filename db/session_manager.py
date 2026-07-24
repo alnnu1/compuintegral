@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from utils.config import url
+from utils.db_config import url
 
 # TODO: Create a __init__.py file to pass the global
 # session_manager as import db.session_manager
@@ -18,7 +18,8 @@ class SessionManager:
         self.engine: AsyncEngine = create_async_engine(url)
 
         # https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html
-        self.session_factory = async_sessionmaker(self.engine)
+        # expire_on_commit value in https://github.com/sqlalchemy/sqlalchemy/discussions/11495
+        self.session_factory = async_sessionmaker(self.engine, expire_on_commit=False)
 
     async def close(self):
         if self.engine:

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from constants import NAME_LENGHT, PHONE_LENGHT, PHONE_REGION
 
 from .base import Base
-from .equipo import Equipo
+from .equipo.equipo import Equipo
 
 
 class Cliente(Base):
@@ -34,6 +34,7 @@ class Cliente(Base):
 
     @property
     def telefono_format(self):
+        """Formatea el numero de telefono de forma local"""
         numero = phonenumbers.parse(self.telefono, PHONE_REGION)
         # El numero de telefono se formate así: ### ### #####
         # pero tambien puede ser formateado así: (###)###-####

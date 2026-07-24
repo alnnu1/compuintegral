@@ -4,7 +4,6 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from db.models.cliente import Cliente
 from ui.widgets.cliente_widget import ClienteWidget
 
 
@@ -27,10 +26,3 @@ class AgregarClienteDialog(QDialog):
 
     def accept(self):
         super().accept()
-
-    def obtener_cliente(self):
-        cliente = Cliente(
-            nombre=self.cliente_widget.nombre,
-            telefono=self.cliente_widget.telefono,
-        )
-        return cliente

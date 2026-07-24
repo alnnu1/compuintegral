@@ -2,7 +2,7 @@
 from PySide6.QtCore import QAbstractListModel, Qt
 from sqlalchemy import select
 
-from db.models.equipo import Marca
+from db.models.equipo.marca import Marca
 from db.session_manager import session_manager
 
 
@@ -25,7 +25,22 @@ class MarcasModel(QAbstractListModel):
         return None
 
     async def obtener_marcas(self):
+        self.layoutAboutToBeChanged.emit()
+
         async for session in session_manager.get_session():
             stmt = select(Marca)
             result = await session.scalars(stmt)
             self.marcas = result.all()
+
+        self.layoutChanged.emit()
+
+    async def agregar_marca(self, nombre):
+        self.layoutAboutToBeChanged.emit()
+        marca = Marca(nombre)
+
+        async for session in session_manager.get_session():
+            session.add(marca)
+            await session.commit()
+
+        self.marcas.append(marca)
+        self.layoutChanged.emit()

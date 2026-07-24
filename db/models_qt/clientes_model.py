@@ -1,8 +1,8 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import select
 
-from db.models.cliente import Cliente
-from db.session_manager import session_manager
+from ..models.cliente import Cliente
+from ..session_manager import session_manager
 
 
 class ClientesModel(QAbstractTableModel):
@@ -46,7 +46,8 @@ class ClientesModel(QAbstractTableModel):
             self.clientes = result.all()
         self.layoutChanged.emit()
 
-    async def agregar_cliente(self, cliente: Cliente):
+    async def agregar_cliente(self, nombre, telefono):
+        cliente = Cliente(nombre, telefono)
         async for session in session_manager.get_session():
             session.add(cliente)
             await session.commit()

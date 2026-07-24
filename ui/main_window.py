@@ -16,10 +16,9 @@ from PySide6.QtWidgets import (
 )
 from qasync import asyncSlot
 
-from db.models_qt.clientes_model import ClientesModel
+from db.models_qt import ClientesModel, OrdenesModel
 from db.session_manager import session_manager
-from ui.agregar_cliente_dialog import AgregarClienteDialog
-from ui.agregar_orden_dialog import AgregarOrdenDialog
+from ui.dialogs import AgregarClienteDialog, AgregarOrdenDialog
 
 
 class MainWindow(QMainWindow):
@@ -27,24 +26,27 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.showMaximized()
 
-        self.cliente_modelo = ClientesModel()
+        self.clientes_modelo = ClientesModel()
+        self.ordenes_modelo = OrdenesModel()
 
         self.populate_sidebar()
         self.populate_menubar()
         self.populate_toolbar()
 
-        table = QTableView()
-        table.setModel(self.cliente_modelo)
+        self.table = QTableView()
+        self.table.setModel(self.clientes_modelo)
 
-        table.setAlternatingRowColors(True)
-        table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        self.table.setAlternatingRowColors(True)
+        self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         # Resize to fit the available space
-        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        table.setSortingEnabled(True)
-        self.setCentralWidget(table)
+        self.table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+        self.table.setSortingEnabled(True)
+        self.setCentralWidget(self.table)
 
         # Obtiene todos los clientes despues de crear la tabla
-        asyncio.ensure_future(self.cliente_modelo.obtener_clientes())
+        asyncio.ensure_future(self.clientes_modelo.obtener_clientes())
 
     def populate_menubar(self):
         agregar_submenu = QMenu("Agregar")
@@ -62,31 +64,37 @@ class MainWindow(QMainWindow):
         if dlg.exec() == QDialog.DialogCode.Accepted:
             pass
 
+
     @asyncSlot()
     async def dialog_agregar_cliente(self):
         dlg = AgregarClienteDialog()
         if dlg.exec() == QDialog.DialogCode.Accepted:
-            cliente = dlg.obtener_cliente()
-            await self.cliente_modelo.agregar_cliente(cliente)
+            nombre, telefono = dlg.cliente_widget.nombre, dlg.cliente_widget.telefono
+            await self.clientes_modelo.agregar_cliente(nombre, telefono)
 
     def populate_sidebar(self):
         dockwidget = QDockWidget()
 
-        side_menu = QListWidget()
-        side_menu.addItem("Clientes")
-        side_menu.addItem("Ordenes de servicio")
+        self.side_menu = QListWidget()
+        self.side_menu.addItem("Clientes")
+        self.side_menu.addItem("Ordenes de servicio")
 
         dockwidget.setAllowedAreas(Qt.LeftDockWidgetArea)
-        dockwidget.setWidget(side_menu)
+        dockwidget.setWidget(self.side_menu)
 
         self.addDockWidget(Qt.LeftDockWidgetArea, dockwidget)
 
-        side_menu.setCurrentRow(0)
-        side_menu.currentItemChanged.connect(self.sidebar_menu_changed)
+        self.side_menu.setCurrentRow(0)
+        self.side_menu.currentItemChanged.connect(self.sidebar_menu_changed)
 
     @asyncSlot()
     async def sidebar_menu_changed(self):
-        await self.cliente_modelo.obtener_clientes()
+        match self.side_menu.currentRow():
+            case 0:
+                self.table.setModel(self.clientes_modelo)
+                await self.clientes_modelo.obtener_clientes()
+            case 1:
+                self.table.setModel(self.ordenes_modelo)
 
     def populate_toolbar(self):
         dockwidget = QDockWidget()
