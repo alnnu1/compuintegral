@@ -1,6 +1,8 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
+from sqlalchemy import select
 
 from ..models import Orden
+from ..session_manager import session_manager
 
 
 class OrdenesModel(QAbstractTableModel):
@@ -12,7 +14,6 @@ class OrdenesModel(QAbstractTableModel):
             "Equipo",
             "Descripción del problema",
             "Fecha de ingreso",
-            "Estatus",
         ]
 
     def rowCount(self, parent=None):
@@ -35,9 +36,7 @@ class OrdenesModel(QAbstractTableModel):
                 case 2:
                     return orden.problema
                 case 3:
-                    return orden.fecha_ingreso
-                case 4:
-                    return "Pendiente"
+                    return str(orden.fecha_ingreso)
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         if role == Qt.ItemDataRole.DisplayRole:
@@ -46,3 +45,25 @@ class OrdenesModel(QAbstractTableModel):
             else:
                 return self.ordenes[section].orden_id
         return None
+
+    async def cargar_ordenes(self) -> None:
+        self.layoutAboutToBeChanged.emit()
+
+        async for session in session_manager.get_session():
+            # Lazy loading only works when there is an active session running, in this
+            # case is better to use eager loading (joined) to load everything we need
+            stmt = select(Orden)
+            result = await session.scalars(stmt)
+            self.ordenes = result.all()
+
+        self.layoutChanged.emit()
+
+    async def agregar_orden(self, orden) -> Orden:
+        self.layoutAboutToBeChanged.emit()
+
+        async for session in session_manager.get_session():
+            session.add(orden)
+            await session.commit()
+
+        self.ordenes.append(orden)
+        self.layoutChanged.emit()

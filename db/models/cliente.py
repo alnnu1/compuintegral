@@ -41,6 +41,3 @@ class Cliente(Base):
         return phonenumbers.format_number(
             numero, phonenumbers.PhoneNumberFormat.NATIONAL
         )
-
-    def __repr__(self):
-        return f"Cliente(cliente_id={self.cliente_id}, nombre={self.nombre}, telefono={self.telefono_format})"

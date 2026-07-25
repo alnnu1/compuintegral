@@ -24,7 +24,7 @@ class MarcasModel(QAbstractListModel):
 
         return None
 
-    async def obtener_marcas(self):
+    async def cargar_marcas(self) -> None:
         self.layoutAboutToBeChanged.emit()
 
         async for session in session_manager.get_session():
@@ -34,7 +34,7 @@ class MarcasModel(QAbstractListModel):
 
         self.layoutChanged.emit()
 
-    async def agregar_marca(self, nombre):
+    async def crear_marca(self, nombre) -> None:
         self.layoutAboutToBeChanged.emit()
         marca = Marca(nombre)
 

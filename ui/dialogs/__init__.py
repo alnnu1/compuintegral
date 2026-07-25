@@ -1,2 +1,2 @@
-from .agregar_cliente_dialog import AgregarClienteDialog
+from .crear_cliente_dialog import CrearClienteDialog
 from .agregar_orden_dialog import AgregarOrdenDialog

@@ -18,6 +18,8 @@ if __name__ == "__main__":
     asyncio.run(create_db())
 
     # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
+    # QAsyncio seems to not implement connections to external services based on this
+    # `NotImplementedError: QAsyncioEventLoop.create_connection() is not implemented
     event_loop = QEventLoop(app)
     asyncio.set_event_loop(event_loop)
 

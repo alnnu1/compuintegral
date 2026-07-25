@@ -18,6 +18,3 @@ class Marca(Base):
     marca_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     nombre = mapped_column(String(100), unique=True, nullable=False)
-
-    def __repr__(self):
-        return f"Marca(marca_id={self.marca_id}, nombre={self.nombre})"

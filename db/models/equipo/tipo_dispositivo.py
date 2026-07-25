@@ -20,9 +20,3 @@ class TipoDispositivo(Base):
     )
 
     nombre = mapped_column(String(100), unique=True, nullable=False)
-
-    def __repr__(self):
-        return f"""TipoDispositivo(
-        tipo_dispositivo_id={self.tipo_dispositivo_id}, 
-        nombre={self.nombre})
-        """

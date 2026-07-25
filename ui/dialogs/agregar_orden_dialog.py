@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
 )
 from qasync import asyncSlot
 
-from db.models import Cliente, Equipo
+from db.models import Cliente, Equipo, Orden
 from db.models_qt.equipo import MarcasModel, TiposDipositivoModel
 from ui.widgets import ClienteWidget, ComboBoxAddButton
 
@@ -35,6 +35,7 @@ class AgregarOrdenDialog(QDialog):
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         )
 
+        buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
 
         groupbox_orden.setLayout(layout_orden)
@@ -70,8 +71,8 @@ class AgregarOrdenDialog(QDialog):
 
         # The items in the combobox gets updated once the model updates
         asyncio.gather(
-            self.tipo_dispositivo_model.obtener_tipos_dispositivo(),
-            self.marca_model.obtener_marcas(),
+            self.tipo_dispositivo_model.cargar_tipos_dispositivo(),
+            self.marca_model.cargar_marcas(),
         )
 
         self.equipo_descripcion_text = QTextEdit()
@@ -99,7 +100,7 @@ class AgregarOrdenDialog(QDialog):
         if ok and text:
             # Add the current model to the session and assign an ID to it, it also adds
             # the model to the combobox, values can't be duplicates
-            await self.tipo_dispositivo_model.agregar_tipo_dispositivo(text)
+            await self.tipo_dispositivo_model.crear_tipo_dispositivo(text)
             self.tipo_dispositivo_combobox.combobox.setCurrentIndex(
                 self.tipo_dispositivo_model.rowCount() - 1
             )
@@ -114,7 +115,7 @@ class AgregarOrdenDialog(QDialog):
         text = text.strip()
 
         if ok and text:
-            await self.marca_model.agregar_marca(text)
+            await self.marca_model.crear_marca(text)
             self.marca_combobox.combobox.setCurrentIndex(
                 self.marca_model.rowCount() - 1
             )
@@ -128,15 +129,18 @@ class AgregarOrdenDialog(QDialog):
             nombre=self.cliente_widget.nombre, telefono=self.cliente_widget.telefono
         )
         tipo_dispositivo = (
-            self.tipo_dispositivo_model.index(
-                self.tipo_dispositivo_combobox.combobox.currentIndex()
-            ),
+            self.tipo_dispositivo_model.tipos_dispositivo[
+                (self.tipo_dispositivo_combobox.combobox.currentIndex())
+            ]
         )
-        marca = self.marca_model.index(self.marca_combobox.combobox.currentIndex())
+        marca = self.marca_model.marcas[(self.marca_combobox.combobox.currentIndex())]
         equipo = Equipo(
-            cliente=cliente,
+            propietario=cliente,
             tipo_dispositivo=tipo_dispositivo,
             marca=marca,
-            descripcion=self.orden_descripcion_text.toPlainText().strip(),
+            descripcion=self.equipo_descripcion_text.toPlainText().strip(),
         )
-        return equipo
+        orden = Orden(
+            equipo=equipo, problema=self.orden_descripcion_text.toPlainText().strip()
+        )
+        return orden

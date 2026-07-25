@@ -24,12 +24,12 @@ class Equipo(Base):
 
     def __init__(
         self,
-        cliente: Cliente,
+        propietario: Cliente,
         tipo_dispositivo: TipoDispositivo,
         marca: Marca,
-        descripcion=None,
+        descripcion: str = None,
     ):
-        self.propietario = cliente
+        self.propietario = propietario
         self.tipo_dispositivo = tipo_dispositivo
         self.marca = marca
         self.descripcion = descripcion
@@ -37,15 +37,15 @@ class Equipo(Base):
     equipo_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
-    propietario: Mapped[Cliente] = relationship(back_populates="equipos")
+    propietario: Mapped[Cliente] = relationship(back_populates="equipos", lazy="joined")
 
     tipo_dispositivo_id: Mapped[int] = mapped_column(
         ForeignKey("tipos_dispositivo.tipo_dispositivo_id")
     )
-    tipo_dispositivo: Mapped[TipoDispositivo] = relationship()
+    tipo_dispositivo: Mapped[TipoDispositivo] = relationship(lazy="joined")
 
     marca_id: Mapped[int] = mapped_column(ForeignKey("marcas.marca_id"))
-    marca: Mapped[Marca] = relationship()
+    marca: Mapped[Marca] = relationship(lazy="joined")
 
     @property
     def nombre_equipo(self):
@@ -54,13 +54,3 @@ class Equipo(Base):
 
     # Nullable by default, the maximum length is a constant
     descripcion: Mapped[Optional[str]] = mapped_column(String(DESCRIPTION_LENGHT))
-
-    def __repr__(self):
-        return f"""
-        Equipo(
-            equipo_id: {self.equipo_id},
-            cliente_id: {self.cliente_id},
-            tipos_dispositivo: {self.tipo_dispositivo.nombre},
-            marca: {self.marca.nombre},
-            descripcion: {self.descripcion})
-        """

@@ -16,13 +16,14 @@ class Orden(Base):
 
     __tablename__ = "ordenes"
 
-    def __init__(self):
-        pass
+    def __init__(self, equipo: Equipo, problema: str):
+        self.equipo = equipo
+        self.problema = problema
 
     orden_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     equipo_id: Mapped[int] = mapped_column(ForeignKey("equipos.equipo_id"))
-    equipo: Mapped[Equipo] = relationship()
+    equipo: Mapped[Equipo] = relationship(lazy="joined")
 
     # See why use func.now() instead of the native function
     fecha_ingreso: Mapped[DateTime] = mapped_column(
@@ -31,6 +32,3 @@ class Orden(Base):
 
     # Description describing the fault's that the device have or may have
     problema = mapped_column(String(DESCRIPTION_LENGHT), nullable=False)
-
-    def __repr__(self):
-        pass

@@ -37,8 +37,7 @@ class ClientesModel(QAbstractTableModel):
                 return self.clientes[section].cliente_id
         return None
 
-    # Obtiene todos los clientes por ahora
-    async def obtener_clientes(self):
+    async def cargar_clientes(self) -> None:
         self.layoutAboutToBeChanged.emit()
         async for session in session_manager.get_session():
             stmt = select(Cliente)
@@ -46,12 +45,11 @@ class ClientesModel(QAbstractTableModel):
             self.clientes = result.all()
         self.layoutChanged.emit()
 
-    async def agregar_cliente(self, nombre, telefono):
-        cliente = Cliente(nombre, telefono)
+    async def agregar_cliente(self, cliente: Cliente) -> None:
+        self.layoutAboutToBeChanged.emit()
         async for session in session_manager.get_session():
             session.add(cliente)
             await session.commit()
 
-        # Temporal: Es solo para obtener todos los clientes y verificar que
-        # el cliente fue agregado
-        await self.obtener_clientes()
+        self.clientes.append(cliente)
+        self.layoutChanged.emit()
