@@ -36,7 +36,7 @@ class OrdenesModel(QAbstractTableModel):
                 case 2:
                     return orden.problema
                 case 3:
-                    return str(orden.fecha_ingreso)
+                    return orden.fecha_ingreso_format
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         if role == Qt.ItemDataRole.DisplayRole:

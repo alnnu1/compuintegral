@@ -53,3 +53,8 @@ class ClientesModel(QAbstractTableModel):
 
         self.clientes.append(cliente)
         self.layoutChanged.emit()
+
+    async def obtener_cliente(self, cliente_id: int):
+        async for session in session_manager.get_session():
+            cliente = await session.get(Cliente, cliente_id)
+        return cliente

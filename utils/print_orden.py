@@ -1,0 +1,39 @@
+from os.path import split
+
+from jinja2 import Environment, FileSystemLoader
+from PySide6.QtGui import QPagedPaintDevice, QPageSize, QTextDocument
+from PySide6.QtPrintSupport import QPrintDialog, QPrinter
+
+from db.models import Orden
+
+
+# Consider using docx instead of HTML if is more convinent
+async def print_orden(self, orden: Orden, template_path: str):
+    """Remplaza los valores de la plantilla de servicio de Ordenes, inmediatamente
+    solicita al usuario final para imprimirlo"""
+
+    # For some reason we need to seperate the dir and the filename for jinja2
+    template_dir, template_filename = split(template_path)
+
+    env = Environment(enable_async=True, loader=FileSystemLoader(template_dir))
+    template = env.get_template(template_filename)
+
+    output = await template.render_async(
+        orden_id=orden.orden_id,
+        orden_problema=orden.problema,
+        orden_fecha=orden.fecha_ingreso_format,
+        equipo_nombre=orden.equipo.nombre_equipo,
+        equipo_descripcion=orden.equipo.descripcion,
+        cliente_nombre=orden.equipo.propietario.nombre,
+        cliente_telefono=orden.equipo.propietario.telefono_format,
+    )
+
+    printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+    printer.setPdfVersion(QPagedPaintDevice.PdfVersion.PdfVersion_1_6)
+    printer.setPageSize(QPageSize.PageSizeId.Letter)
+
+    print_dialog = QPrintDialog(printer, self)
+    if print_dialog.exec() == QPrintDialog.DialogCode.Accepted:
+        document = QTextDocument()
+        document.setHtml(output)
+        document.print_(printer)

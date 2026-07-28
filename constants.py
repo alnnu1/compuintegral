@@ -19,6 +19,10 @@ DEFAULT_SCHEMA = "compufacil"
 # Maximum lenght for common full names
 NAME_LENGHT = 50
 
+# Constants for the login fields
+PASSWORD_LENGTH = 20
+USER_LENGTH = 20
+
 # Maximum lenght for descriptions
 DESCRIPTION_LENGHT = 200
 

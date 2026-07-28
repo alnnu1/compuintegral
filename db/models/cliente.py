@@ -1,5 +1,3 @@
-from typing import List
-
 import phonenumbers
 from sqlalchemy import CheckConstraint, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -12,8 +10,8 @@ from .equipo.equipo import Equipo
 
 class Cliente(Base):
     """
-    Un cliente es la base de una entidad, puede ser una persona o empresa,
-    de este modelo deriva el modelo de empleados.
+    Un cliente es la base de una entidad, puede ser una persona singular o empresa,
+    este modelo tambien se usa para relacionar a empleados
     """
 
     __tablename__ = "clientes"
@@ -23,14 +21,16 @@ class Cliente(Base):
         self.telefono = telefono
 
     cliente_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+
     nombre = mapped_column(String(NAME_LENGHT), unique=True, nullable=False)
+
     telefono = mapped_column(
         String(PHONE_LENGHT),
         CheckConstraint(f"char_length(telefono) = {PHONE_LENGHT}"),
         nullable=False,
     )
 
-    equipos: Mapped[List[Equipo]] = relationship(back_populates="propietario")
+    equipos: Mapped[list[Equipo]] = relationship(back_populates="propietario")
 
     @property
     def telefono_format(self):

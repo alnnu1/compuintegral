@@ -17,8 +17,13 @@ from ui.widgets import ClienteWidget, ComboBoxAddButton
 
 
 class AgregarOrdenDialog(QDialog):
-    def __init__(self):
+    def __init__(self, cliente_existente: Cliente = None):
+        """
+        Crear una orden de servicio con un cliente nuevo o con un cliente existente
+        """
         super().__init__()
+
+        self.cliente_existente = cliente_existente
         self.setWindowTitle("Agregar orden de servicio")
         layout = QVBoxLayout(self)
 
@@ -46,10 +51,15 @@ class AgregarOrdenDialog(QDialog):
         layout.addWidget(buttons)
 
     def populate_cliente(self):
-        self.cliente_widget = ClienteWidget()
 
         layout_cliente = QVBoxLayout()
-        layout_cliente.addWidget(self.cliente_widget)
+
+        if self.cliente_existente:
+            pass
+            # Add the ui directly here, move it to a widget if necessary
+        else:
+            self.cliente_widget = ClienteWidget()
+            layout_cliente.addWidget(self.cliente_widget)
 
         self.groupbox_cliente = QGroupBox("Información del cliente")
         self.groupbox_cliente.setLayout(layout_cliente)
@@ -124,15 +134,18 @@ class AgregarOrdenDialog(QDialog):
         super().accept()
 
     def obtener_orden(self):
-        # We can either return the properties in cliente_widget or return them here
-        cliente = Cliente(
-            nombre=self.cliente_widget.nombre, telefono=self.cliente_widget.telefono
-        )
-        tipo_dispositivo = (
-            self.tipo_dispositivo_model.tipos_dispositivo[
-                (self.tipo_dispositivo_combobox.combobox.currentIndex())
-            ]
-        )
+        # Return the existing client if it was provided, otherwise use the values at
+        # cliente_widget
+        if self.cliente_existente:
+            cliente = self.cliente_existente
+        else:
+            cliente = Cliente(
+                nombre=self.cliente_widget.nombre, telefono=self.cliente_widget.telefono
+            )
+
+        tipo_dispositivo = self.tipo_dispositivo_model.tipos_dispositivo[
+            (self.tipo_dispositivo_combobox.combobox.currentIndex())
+        ]
         marca = self.marca_model.marcas[(self.marca_combobox.combobox.currentIndex())]
         equipo = Equipo(
             propietario=cliente,
