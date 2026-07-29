@@ -37,6 +37,21 @@ class ClientesModel(QAbstractTableModel):
                 return self.clientes[section].cliente_id
         return None
 
+    async def obtener_cliente_index(self, index):
+        """
+        Obtiene el cliente indicado por el index, actualiza el modelo
+        de cliente al momento de retrivir
+        """
+        if not index.isValid():
+            return None
+
+        cliente_id = self.clientes[index.row()].cliente_id
+
+        async for session in session_manager.get_session():
+            cliente = await session.get(Cliente, cliente_id)
+
+        return cliente
+
     async def cargar_clientes(self) -> None:
         self.layoutAboutToBeChanged.emit()
         async for session in session_manager.get_session():
@@ -53,8 +68,3 @@ class ClientesModel(QAbstractTableModel):
 
         self.clientes.append(cliente)
         self.layoutChanged.emit()
-
-    async def obtener_cliente(self, cliente_id: int):
-        async for session in session_manager.get_session():
-            cliente = await session.get(Cliente, cliente_id)
-        return cliente

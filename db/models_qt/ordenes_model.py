@@ -1,7 +1,7 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import select
 
-from ..models import Orden
+from ..models import Cliente, Orden
 from ..session_manager import session_manager
 
 
@@ -45,6 +45,36 @@ class OrdenesModel(QAbstractTableModel):
             else:
                 return self.ordenes[section].orden_id
         return None
+
+    async def obtener_orden_index(self, index):
+        """
+        Obtiene el cliente indicado por el index, actualiza la orden
+        en caso de algun cambio
+        """
+        if not index.isValid():
+            return None
+
+        orden_id = self.ordenes[index.row()].orden_id
+
+        async for session in session_manager.get_session():
+            orden = await session.get(Orden, orden_id)
+
+        return orden
+
+    async def obtener_cliente_index(self, index):
+        """
+        Obtiene el cliente indicado por el index, actualiza el modelo
+        de cliente al momento de retrivir
+        """
+        if not index.isValid():
+            return None
+
+        cliente_id = self.ordenes[index.row()].equipo.propietario.cliente_id
+
+        async for session in session_manager.get_session():
+            cliente = await session.get(Cliente, cliente_id)
+
+        return cliente
 
     async def cargar_ordenes(self) -> None:
         self.layoutAboutToBeChanged.emit()

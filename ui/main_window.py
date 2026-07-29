@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 )
 from qasync import asyncSlot, asyncWrap
 
+from db.models import Cliente, Orden
 from db.models_qt import ClientesModel, OrdenesModel
 from db.session_manager import session_manager
 from ui.dialogs import AgregarOrdenDialog, CrearClienteDialog
@@ -28,6 +29,8 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.showMaximized()
+
+        # This would be normally in the configuration of the program
 
         self.clientes_modelo = ClientesModel()
         self.ordenes_modelo = OrdenesModel()
@@ -95,7 +98,8 @@ class MainWindow(QMainWindow):
         dockwidget.setWidget(toolbar)
         self.addDockWidget(Qt.TopDockWidgetArea, dockwidget)
 
-    def show_context_menu(self, pos: QPoint):
+    @asyncSlot()
+    async def show_context_menu(self, pos: QPoint):
         index = self.table.indexAt(pos)
         if not index.isValid():
             return
@@ -106,9 +110,14 @@ class MainWindow(QMainWindow):
             "Agregar Orden de Servicio para este Cliente", self
         )
         action_orden_cliente_existente.triggered.connect(
-            lambda: self.dialog_agregar_orden(index.row())
+            lambda: self.dialog_agregar_orden_index(index)
         )
         context_menu.addAction(action_orden_cliente_existente)
+
+        action_imprimir_orden = QAction("Imprimir la orden de servicio", self)
+        action_imprimir_orden.triggered.connect(
+            lambda: self.imprimir_orden_index(index)
+        )
 
         match self.sidebar_menu.currentRow():
             case 1:
@@ -116,16 +125,32 @@ class MainWindow(QMainWindow):
                 context_menu.addAction(
                     "Agregar una Bitacora para esta Orden de Servicio"
                 )
-                context_menu.addAction("Finalizar la Orden de Servicio")
+                context_menu.addAction(action_imprimir_orden)
                 context_menu.addAction("Ver mas información sobre el Orden de Servicio")
 
         context_menu.exec(self.table.viewport().mapToGlobal(pos))
 
     @asyncSlot()
-    async def dialog_agregar_orden(self, cliente_id: int | None = None):
-        if cliente_id:
-            print(cliente_id)
-            cliente_existente = await self.clientes_modelo.obtener_cliente(cliente_id)
+    async def imprimir_orden_index(self, index):
+        orden = await self.ordenes_modelo.obtener_orden_index(index)
+        await self.imprimir_orden(orden)
+
+    async def imprimir_orden(self, orden: Orden):
+        template_path = abspath("./templates/plantilla_orden.html")
+        await print_orden(self, template_path=template_path, orden=orden)
+
+    @asyncSlot()
+    async def dialog_agregar_orden_index(self, index):
+        match self.sidebar_menu.currentRow():
+            case 0:
+                cliente = await self.clientes_modelo.obtener_cliente_index(index)
+            case 1:
+                cliente = await self.ordenes_modelo.obtener_cliente_index(index)
+        await self.dialog_agregar_orden(cliente)
+
+    @asyncSlot()
+    async def dialog_agregar_orden(self, cliente_existente: Cliente = None):
+        if cliente_existente:
             dlg = AgregarOrdenDialog(cliente_existente)
         else:
             dlg = AgregarOrdenDialog()
@@ -133,9 +158,8 @@ class MainWindow(QMainWindow):
         if result == QDialog.DialogCode.Accepted:
             nueva_orden = dlg.obtener_orden()
             await self.ordenes_modelo.agregar_orden(nueva_orden)
-
-            template_path = abspath("./templates/plantilla_orden.html")
-            await print_orden(self, template_path=template_path, orden=nueva_orden)
+            await self.clientes_modelo.agregar_cliente(nueva_orden.equipo.propietario)
+            await self.imprimir_orden(nueva_orden)
 
     @asyncSlot()
     async def dialog_crear_cliente(self):

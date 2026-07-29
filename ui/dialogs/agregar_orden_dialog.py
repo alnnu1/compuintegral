@@ -24,7 +24,11 @@ class AgregarOrdenDialog(QDialog):
         super().__init__()
 
         self.cliente_existente = cliente_existente
-        self.setWindowTitle("Agregar orden de servicio")
+        if self.cliente_existente:
+            self.setWindowTitle("Agregar Orden de Servicio para un Cliente existente")
+        else:
+            self.setWindowTitle("Agregar Orden de Servicio")
+
         layout = QVBoxLayout(self)
 
         self.populate_cliente()
@@ -51,15 +55,14 @@ class AgregarOrdenDialog(QDialog):
         layout.addWidget(buttons)
 
     def populate_cliente(self):
-
         layout_cliente = QVBoxLayout()
 
         if self.cliente_existente:
-            pass
-            # Add the ui directly here, move it to a widget if necessary
+            self.cliente_widget = ClienteWidget(self.cliente_existente)
         else:
             self.cliente_widget = ClienteWidget()
-            layout_cliente.addWidget(self.cliente_widget)
+            
+        layout_cliente.addWidget(self.cliente_widget)
 
         self.groupbox_cliente = QGroupBox("Información del cliente")
         self.groupbox_cliente.setLayout(layout_cliente)
