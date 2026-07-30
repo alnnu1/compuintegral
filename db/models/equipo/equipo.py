@@ -1,7 +1,7 @@
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
 from sqlalchemy import ForeignKey, String
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from constants import DESCRIPTION_LENGHT
 
@@ -22,18 +22,6 @@ class Equipo(Base):
 
     __tablename__ = "equipos"
 
-    def __init__(
-        self,
-        tipo_dispositivo: TipoDispositivo,
-        marca: Marca,
-        descripcion: str = None,
-        propietario: Cliente = None,
-    ):
-        self.tipo_dispositivo = tipo_dispositivo
-        self.marca = marca
-        self.descripcion = descripcion
-        self.propietario = propietario
-
     equipo_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
@@ -53,4 +41,10 @@ class Equipo(Base):
         return self.marca.nombre + " " + self.tipo_dispositivo.nombre
 
     # Nullable by default, the maximum length is a constant
-    descripcion: Mapped[Optional[str]] = mapped_column(String(DESCRIPTION_LENGHT))
+    descripcion: Mapped[str | None] = mapped_column(String(DESCRIPTION_LENGHT))
+
+    # @validates("descripcion")
+    # def validar_descripcion(self, key, descripcion):
+    #     if not descripcion:
+    #         self.descripcion = None
+    #     self.descripcion = descripcion

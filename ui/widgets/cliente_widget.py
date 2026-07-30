@@ -5,7 +5,7 @@ from db.models import Cliente
 
 
 class ClienteWidget(QWidget):
-    def __init__(self, cliente: Cliente = None):
+    def __init__(self, cliente: Cliente | None = None):
         super().__init__()
 
         self.cliente = cliente
@@ -42,4 +42,6 @@ class ClienteWidget(QWidget):
             self.cliente.telefono = self.telefono_line.text()
             return self.cliente
 
-        return Cliente(nombre=self.nombre_line.text(), telefono=self.telefono_line.text())
+        return Cliente(
+            nombre=self.nombre_line.text(), telefono=self.telefono_line.text()
+        )

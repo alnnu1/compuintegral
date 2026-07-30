@@ -1,21 +1,34 @@
-from PySide6.QtWidgets import QFormLayout, QLineEdit, QWidget, QTextEdit, QInputDialog
+import asyncio
 
-from db.models.equipo import Equipo
-from db.models_qt.equipo import TiposDipositivoModel, MarcasModel
-from ui.widgets import ComboBoxAddButton
+from PySide6.QtWidgets import (
+    QFormLayout,
+    QInputDialog,
+    QRadioButton,
+    QTextEdit,
+    QVBoxLayout,
+    QWidget,
+)
 from qasync import asyncSlot
 
-import asyncio
+from db.models.equipo import Equipo
+from db.models_qt.equipo import MarcasModel, TiposDipositivoModel
+from ui.widgets import ComboBoxAddButton
 
 
 class EquipoWidget(QWidget):
-    def __init__(self, equipos: list[Equipo] = None):
+    def __init__(self, equipos: list[Equipo] | None = None):
         super().__init__()
 
         self.equipos = equipos
 
         layout_equipo = QFormLayout()
         layout_equipo.setContentsMargins(0, 0, 0, 0)
+
+        layout_equipos = QVBoxLayout()
+        equipo_nuevo = QRadioButton("Crear un equipo nuevo")
+        equipo_existente = QRadioButton("Usar un equipo existente")
+        layout_equipos.addWidget(equipo_nuevo)
+        layout_equipos.addWidget(equipo_existente)
 
         self.tipo_dispositivo_combobox = ComboBoxAddButton()
         self.tipo_dispositivo_model = TiposDipositivoModel()
@@ -37,6 +50,7 @@ class EquipoWidget(QWidget):
 
         self.equipo_descripcion_text = QTextEdit()
 
+        layout_equipo.addRow("Equipo: ", layout_equipos)
         layout_equipo.addRow("Tipo de dispositivo:", self.tipo_dispositivo_combobox)
         layout_equipo.addRow("Marca del equipo:", self.marca_combobox)
 

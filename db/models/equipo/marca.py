@@ -12,9 +12,6 @@ class Marca(Base):
 
     __tablename__ = "marcas"
 
-    def __init__(self, nombre: String):
-        self.nombre = nombre
-
     marca_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
-    nombre = mapped_column(String(100), unique=True, nullable=False)
+    nombre: Mapped[str] = mapped_column(String(100), unique=True)

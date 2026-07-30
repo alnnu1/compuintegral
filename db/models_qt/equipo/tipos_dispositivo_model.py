@@ -36,7 +36,7 @@ class TiposDipositivoModel(QAbstractListModel):
 
     async def crear_tipo_dispositivo(self, nombre) -> None:
         self.layoutAboutToBeChanged.emit()
-        tipo_dispositivo = TipoDispositivo(nombre)
+        tipo_dispositivo = TipoDispositivo(nombre=nombre)
 
         async for session in session_manager.get_session():
             session.add(tipo_dispositivo)

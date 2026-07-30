@@ -32,6 +32,7 @@ class SessionManager:
         async with self.session_factory() as session:
             try:
                 yield session
+            # Check type of exception
             except Exception as e:
                 raise Exception(e)
                 await session.rollback()

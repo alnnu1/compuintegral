@@ -1,18 +1,13 @@
-import asyncio
-
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFormLayout,
     QGroupBox,
-    QInputDialog,
     QTextEdit,
     QVBoxLayout,
 )
-from qasync import asyncSlot
 
-from db.models import Cliente, Equipo, Orden
-from db.models_qt.equipo import MarcasModel, TiposDipositivoModel
+from db.models import Cliente, Orden
 from ui.widgets import ClienteWidget, EquipoWidget
 
 

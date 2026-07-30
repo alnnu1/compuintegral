@@ -18,13 +18,11 @@ class Empleado(Base):
 
     cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
 
-    usuario = mapped_column(String(USER_LENGTH), unique=True, nullable=False)
-    nombre_publico = mapped_column(String(USER_LENGTH), unique=True, nullable=False)
+    usuario: Mapped[str] = mapped_column(String(USER_LENGTH), unique=True)
+    nombre_publico: Mapped[str] = mapped_column(String(USER_LENGTH), unique=True)
 
-    password_hash = mapped_column(String(255), nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(255))
 
-    es_activo: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    es_activo: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    fecha_ingreso: Mapped[DateTime] = mapped_column(
-        DateTime, server_default=func.now(), nullable=False
-    )
+    fecha_ingreso: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())

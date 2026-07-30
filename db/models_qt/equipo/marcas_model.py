@@ -35,7 +35,7 @@ class MarcasModel(QAbstractListModel):
 
     async def crear_marca(self, nombre) -> None:
         self.layoutAboutToBeChanged.emit()
-        marca = Marca(nombre)
+        marca = Marca(nombre=nombre)
 
         async for session in session_manager.get_session():
             session.add(marca)

@@ -21,7 +21,6 @@ en este caso directamente en SQLAlchemy; Para validación de syntax o que no rea
 - Realizar `docstring` para SQLAlchemy usando el parámetro de `doc=''`
 - Generar docstring en general para clases y funciones
 - Generar archivos `__init__.py` para poder importar modelos con un solo comando de importación
-- Buscar una forma para establecer `nullable=False` para todas las columnas en SQLAlchemy
 - Implementar `__repr__` en los modelos e imprimir estos de forma jerárquica.
 - Checar el estado de `QAsyncio` para poder usarlo en lugar de `qasync`
 - Ver como usar `typing` para anotar funciones

@@ -22,8 +22,8 @@ class Bitacora(Base):
     empleado_id: Mapped[int] = mapped_column(ForeignKey("empleados.empleado_id"))
     responsable: Mapped[Empleado] = relationship()
 
-    registro = mapped_column(String(DESCRIPTION_LENGHT), nullable=False)
+    registro: Mapped[str] = mapped_column(String(DESCRIPTION_LENGHT))
 
     fecha_registro: Mapped[DateTime] = mapped_column(
-        DateTime, server_default=func.now(), nullable=False
+        DateTime, server_default=func.now()
     )

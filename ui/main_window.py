@@ -5,6 +5,7 @@ from os.path import abspath
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QDialog,
     QDockWidget,
     QHeaderView,
@@ -43,18 +44,24 @@ class MainWindow(QMainWindow):
         self.table.setModel(self.clientes_modelo)
         self.table.setContextMenuPolicy(Qt.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self.show_context_menu)
-
         self.table.setAlternatingRowColors(True)
         self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
-        # Resize to fit the available space
-        self.table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
-        )
+        self.table.setSelectionMode(QAbstractItemView.SingleSelection)
         self.table.setSortingEnabled(True)
+
+        # Resize to make the available space
+        horizontal_header = self.table.horizontalHeader()
+        horizontal_header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        horizontal_header.setSectionsMovable(True)
+        horizontal_header.setSortIndicatorClearable(True)
+
+        vertical_header = self.table.verticalHeader()
+        vertical_header.setSortIndicatorClearable(True)
+
         self.setCentralWidget(self.table)
 
         # Carga todos los clientes despues de crear la tabla
-        asyncio.ensure_future(self.clientes_modelo.cargar_clientes())
+        asyncio.ensure_future(self.sidebar_menu_changed())
 
     def populate_menubar(self):
         agregar_submenu = QMenu("Agregar")
@@ -175,6 +182,7 @@ class MainWindow(QMainWindow):
 
     @asyncSlot()
     async def sidebar_menu_changed(self):
+        self.table.sortByColumn(-1, Qt.DescendingOrder)
         match self.sidebar_menu.currentRow():
             case 0:
                 self.table.setModel(self.clientes_modelo)

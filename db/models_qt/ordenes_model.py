@@ -1,5 +1,5 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
-from sqlalchemy import select
+from sqlalchemy import desc, select
 from sqlalchemy.orm import joinedload
 
 from ..models import Cliente, Orden
@@ -47,6 +47,34 @@ class OrdenesModel(QAbstractTableModel):
                 return self.ordenes[section].orden_id
         return None
 
+    def sort(self, col, order):
+        self.layoutAboutToBeChanged.emit()
+
+        match col:
+            case -1:
+                self.ordenes.sort(key=lambda orden: orden.orden_id, reverse=True)
+            case 0:
+                self.ordenes.sort(
+                    key=lambda orden: orden.equipo.propietario.nombre.lower(),
+                    reverse=(order == Qt.DescendingOrder),
+                )
+            case 1:
+                self.ordenes.sort(
+                    key=lambda orden: orden.equipo.nombre_equipo.lower(),
+                    reverse=(order == Qt.DescendingOrder),
+                )
+            case 2:
+                self.ordenes.sort(
+                    key=lambda orden: orden.problema.lower(),
+                    reverse=(order == Qt.DescendingOrder),
+                )
+            case 3:
+                self.ordenes.sort(
+                    key=lambda orden: orden.fecha_ingreso,
+                    reverse=(order == Qt.DescendingOrder),
+                )
+        self.layoutChanged.emit()
+
     async def obtener_orden_index(self, index):
         """
         Obtiene el cliente indicado por el index, actualiza la orden
@@ -73,8 +101,10 @@ class OrdenesModel(QAbstractTableModel):
         cliente_id = self.ordenes[index.row()].equipo.propietario.cliente_id
 
         async for session in session_manager.get_session():
-            stmt = select(Cliente).where(Cliente.cliente_id == cliente_id).options(
-                joinedload(Cliente.equipos)
+            stmt = (
+                select(Cliente)
+                .where(Cliente.cliente_id == cliente_id)
+                .options(joinedload(Cliente.equipos))
             )
             result = await session.scalars(stmt)
             cliente = result.first()
@@ -87,7 +117,7 @@ class OrdenesModel(QAbstractTableModel):
         async for session in session_manager.get_session():
             # Lazy loading only works when there is an active session running, in this
             # case is better to use eager loading (joined) to load everything we need
-            stmt = select(Orden)
+            stmt = select(Orden).order_by(desc(Orden.orden_id))
             result = await session.scalars(stmt)
             self.ordenes = result.all()
 

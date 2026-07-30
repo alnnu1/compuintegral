@@ -16,18 +16,14 @@ class Cliente(Base):
 
     __tablename__ = "clientes"
 
-    def __init__(self, nombre: str, telefono: str):
-        self.nombre = nombre
-        self.telefono = telefono
-
     cliente_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
-    nombre = mapped_column(String(NAME_LENGHT), unique=True, nullable=False)
+    nombre: Mapped[str] = mapped_column(String(NAME_LENGHT), unique=True)
 
-    telefono = mapped_column(
+    # Make validation in the sqlalchemy native way
+    telefono: Mapped[str] = mapped_column(
         String(PHONE_LENGHT),
         CheckConstraint(f"char_length(telefono) = {PHONE_LENGHT}"),
-        nullable=False,
     )
 
     equipos: Mapped[list[Equipo]] = relationship(back_populates="propietario")

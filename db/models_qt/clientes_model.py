@@ -1,5 +1,5 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
-from sqlalchemy import select
+from sqlalchemy import desc, select
 from sqlalchemy.orm import joinedload
 
 from ..models.cliente import Cliente
@@ -38,6 +38,17 @@ class ClientesModel(QAbstractTableModel):
                 return self.clientes[section].cliente_id
         return None
 
+    def sort(self, col, order):
+        self.layoutAboutToBeChanged.emit()
+        if col == -1:
+            self.clientes.sort(key=lambda cliente: cliente.cliente_id, reverse=True)
+        if col == 0:
+            self.clientes.sort(
+                key=lambda cliente: cliente.nombre.lower(),
+                reverse=(order == Qt.DescendingOrder),
+            )
+        self.layoutChanged.emit()
+
     async def obtener_cliente_index(self, index):
         """
         Obtiene el cliente indicado por el index, actualiza el modelo
@@ -49,8 +60,10 @@ class ClientesModel(QAbstractTableModel):
         cliente_id = self.clientes[index.row()].cliente_id
 
         async for session in session_manager.get_session():
-            stmt = select(Cliente).where(Cliente.cliente_id == cliente_id).options(
-                joinedload(Cliente.equipos)
+            stmt = (
+                select(Cliente)
+                .where(Cliente.cliente_id == cliente_id)
+                .options(joinedload(Cliente.equipos))
             )
             result = await session.scalars(stmt)
             cliente = result.first()
@@ -60,7 +73,7 @@ class ClientesModel(QAbstractTableModel):
     async def cargar_clientes(self) -> None:
         self.layoutAboutToBeChanged.emit()
         async for session in session_manager.get_session():
-            stmt = select(Cliente)
+            stmt = select(Cliente).order_by(desc(Cliente.cliente_id))
             result = await session.scalars(stmt)
             self.clientes = result.all()
         self.layoutChanged.emit()

@@ -2,7 +2,7 @@ from os.path import split
 
 from jinja2 import Environment, FileSystemLoader
 from PySide6.QtGui import QPagedPaintDevice, QPageSize, QTextDocument
-from PySide6.QtPrintSupport import QPrintDialog, QPrinter, QPrinterInfo
+from PySide6.QtPrintSupport import QPrintDialog, QPrinter
 
 from db.models import Orden
 
@@ -28,6 +28,11 @@ async def print_orden(self, orden: Orden, template_path: str):
         cliente_telefono=orden.equipo.propietario.telefono_format,
     )
 
+    # Printing takes too much time mainly because of printer discovery, from what i saw
+    # initializing both QPrinter and QPrintDialog both takes a certain amount of time to
+    # finish from searching, find if is possible to lower the amount of time it takes to
+    # do discovery in the network, a solution would be to initialize both instances on
+    # startup, and use the instances here instead
     printer = QPrinter(QPrinter.PrinterMode.ScreenResolution)
     printer.setPdfVersion(QPagedPaintDevice.PdfVersion.PdfVersion_1_6)
     printer.setPageSize(QPageSize.PageSizeId.Letter)

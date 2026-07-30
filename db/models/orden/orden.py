@@ -16,10 +16,6 @@ class Orden(Base):
 
     __tablename__ = "ordenes"
 
-    def __init__(self, equipo: Equipo, problema: str):
-        self.equipo = equipo
-        self.problema = problema
-
     orden_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     # TODO: Registrar el empleado ID que lo creo
@@ -27,9 +23,7 @@ class Orden(Base):
     equipo_id: Mapped[int] = mapped_column(ForeignKey("equipos.equipo_id"))
     equipo: Mapped[Equipo] = relationship(lazy="joined")
 
-    fecha_ingreso: Mapped[DateTime] = mapped_column(
-        DateTime, server_default=func.now(), nullable=False
-    )
+    fecha_ingreso: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
 
     @property
     def fecha_ingreso_format(self):
@@ -39,4 +33,4 @@ class Orden(Base):
         return str(self.fecha_ingreso)
 
     # Description describing the fault's that the device have or may have
-    problema = mapped_column(String(DESCRIPTION_LENGHT), nullable=False)
+    problema: Mapped[str] = mapped_column(String(DESCRIPTION_LENGHT))

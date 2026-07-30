@@ -12,11 +12,9 @@ class TipoDispositivo(Base):
 
     __tablename__ = "tipos_dispositivo"
 
-    def __init__(self, nombre: String):
-        self.nombre = nombre
-
     tipo_dispositivo_id: Mapped[int] = mapped_column(
         primary_key=True, autoincrement=True
     )
 
-    nombre = mapped_column(String(100), unique=True, nullable=False)
+    # Check name length
+    nombre: Mapped[str] = mapped_column(String(100), unique=True)

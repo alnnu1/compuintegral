@@ -1,3 +1,3 @@
-from .ordenes_model import OrdenesModel
 from .clientes_model import ClientesModel
-from .equipo import TiposDipositivoModel, MarcasModel
+from .equipo import MarcasModel, TiposDipositivoModel
+from .ordenes_model import OrdenesModel
