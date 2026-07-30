@@ -24,15 +24,15 @@ class Equipo(Base):
 
     def __init__(
         self,
-        propietario: Cliente,
         tipo_dispositivo: TipoDispositivo,
         marca: Marca,
         descripcion: str = None,
+        propietario: Cliente = None,
     ):
-        self.propietario = propietario
         self.tipo_dispositivo = tipo_dispositivo
         self.marca = marca
         self.descripcion = descripcion
+        self.propietario = propietario
 
     equipo_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 

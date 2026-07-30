@@ -150,10 +150,7 @@ class MainWindow(QMainWindow):
 
     @asyncSlot()
     async def dialog_agregar_orden(self, cliente_existente: Cliente = None):
-        if cliente_existente:
-            dlg = AgregarOrdenDialog(cliente_existente)
-        else:
-            dlg = AgregarOrdenDialog()
+        dlg = AgregarOrdenDialog(cliente_existente)
         result = await asyncWrap(lambda: dlg.exec())
         if result == QDialog.DialogCode.Accepted:
             nueva_orden = dlg.obtener_orden()

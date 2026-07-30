@@ -8,13 +8,15 @@ class ClienteWidget(QWidget):
     def __init__(self, cliente: Cliente = None):
         super().__init__()
 
+        self.cliente = cliente
+
         form_layout = QFormLayout()
         form_layout.setContentsMargins(0, 0, 0, 0)
 
-        if cliente:
+        if self.cliente:
             id_line = QLineEdit()
             id_line.setReadOnly(True)
-            id_line.setText(str(cliente.cliente_id))
+            id_line.setText(str(self.cliente.cliente_id))
 
             form_layout.addRow("ID del Cliente:", id_line)
 
@@ -28,19 +30,16 @@ class ClienteWidget(QWidget):
         self.telefono_line.setMaxLength(PHONE_LENGHT)
         form_layout.addRow("Numero de celular:", self.telefono_line)
 
-        if cliente:
-            self.nombre_line.setText(cliente.nombre)
-            self.telefono_line.setText(cliente.telefono)
+        if self.cliente:
+            self.nombre_line.setText(self.cliente.nombre)
+            self.telefono_line.setText(self.cliente.telefono)
 
         self.setLayout(form_layout)
 
-    @property
-    def nombre(self):
-        return self.nombre_line.text()
-
-    @property
-    def telefono(self):
-        return self.telefono_line.text()
-
     def obtener_cliente(self):
-        return Cliente(nombre=self.nombre_line.text, telefono=self.telefono_line.text)
+        if self.cliente:
+            self.cliente.nombre = self.nombre_line.text()
+            self.cliente.telefono = self.telefono_line.text()
+            return self.cliente
+
+        return Cliente(nombre=self.nombre_line.text(), telefono=self.telefono_line.text())

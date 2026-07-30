@@ -2,7 +2,7 @@ from os.path import split
 
 from jinja2 import Environment, FileSystemLoader
 from PySide6.QtGui import QPagedPaintDevice, QPageSize, QTextDocument
-from PySide6.QtPrintSupport import QPrintDialog, QPrinter
+from PySide6.QtPrintSupport import QPrintDialog, QPrinter, QPrinterInfo
 
 from db.models import Orden
 
@@ -28,12 +28,13 @@ async def print_orden(self, orden: Orden, template_path: str):
         cliente_telefono=orden.equipo.propietario.telefono_format,
     )
 
-    printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+    printer = QPrinter(QPrinter.PrinterMode.ScreenResolution)
     printer.setPdfVersion(QPagedPaintDevice.PdfVersion.PdfVersion_1_6)
     printer.setPageSize(QPageSize.PageSizeId.Letter)
 
+    document = QTextDocument()
+    document.setHtml(output)
+
     print_dialog = QPrintDialog(printer, self)
     if print_dialog.exec() == QPrintDialog.DialogCode.Accepted:
-        document = QTextDocument()
-        document.setHtml(output)
         document.print_(printer)

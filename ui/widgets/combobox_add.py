@@ -13,7 +13,6 @@ class ComboBoxAddButton(QWidget):
         # Consider using another text for the add button
         # Consider custom QDialog for the dialog pop-up
         self.add_button = QPushButton("Agregar...")
-        self.add_button.setToolTip("Agregar un nuevo registro")
 
         horizontal_layout.addWidget(self.combobox, stretch=1)
         horizontal_layout.addWidget(self.add_button)

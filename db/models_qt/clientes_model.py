@@ -1,5 +1,6 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import select
+from sqlalchemy.orm import joinedload
 
 from ..models.cliente import Cliente
 from ..session_manager import session_manager
@@ -48,7 +49,11 @@ class ClientesModel(QAbstractTableModel):
         cliente_id = self.clientes[index.row()].cliente_id
 
         async for session in session_manager.get_session():
-            cliente = await session.get(Cliente, cliente_id)
+            stmt = select(Cliente).where(Cliente.cliente_id == cliente_id).options(
+                joinedload(Cliente.equipos)
+            )
+            result = await session.scalars(stmt)
+            cliente = result.first()
 
         return cliente
 
