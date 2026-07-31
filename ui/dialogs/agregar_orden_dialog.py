@@ -81,5 +81,5 @@ class AgregarOrdenDialog(QDialog):
         equipo.propietario = cliente
 
         return Orden(
-            equipo=equipo, problema=self.orden_descripcion_text.toPlainText().strip()
+            equipo=equipo, problema=self.orden_descripcion_text.toPlainText()
         )

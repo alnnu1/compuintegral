@@ -1,5 +1,5 @@
 from sqlalchemy import DateTime, ForeignKey, String, func
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from constants import DESCRIPTION_LENGHT
 
@@ -32,5 +32,12 @@ class Orden(Base):
         # return str(self.fecha_ingreso.strftime("%m/%d/%Y %I:%M %p"))
         return str(self.fecha_ingreso)
 
-    # Description describing the fault's that the device have or may have
     problema: Mapped[str] = mapped_column(String(DESCRIPTION_LENGHT))
+
+    @validates("problema")
+    def validate_problema(self, key, problema):
+        problema = problema.strip()
+        # Este es un ejemplo de validación
+        if len(problema) <= 5:
+            raise ValueError("Problema o instrucciones muy corta")
+        return problema

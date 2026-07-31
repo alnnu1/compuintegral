@@ -44,7 +44,9 @@ class EquipoWidget(QWidget):
 
             self.equipos_combobox.setVisible(False)
             self.equipo_existente_radio = QRadioButton("Usar un equipo existente")
-            self.equipo_existente_radio.toggled.connect(self.on_equipo_existente_checked)
+            self.equipo_existente_radio.toggled.connect(
+                self.on_equipo_existente_checked
+            )
 
             equipo_layout.addWidget(equipo_nuevo_radio)
             equipo_layout.addWidget(self.equipo_existente_radio)
@@ -141,20 +143,24 @@ class EquipoWidget(QWidget):
 
     def obtener_equipo(self):
         # Maybe is better to get the IDs instead
-        tipo_dispositivo = self.tipo_dispositivo_model.tipos_dispositivo[
+        tipo_dispositivo_id = self.tipo_dispositivo_model.tipos_dispositivo[
             (self.tipo_dispositivo_combobox.combobox.currentIndex())
-        ]
-        marca = self.marca_model.marcas[(self.marca_combobox.combobox.currentIndex())]
+        ].tipo_dispositivo_id
+        marca_id = self.marca_model.marcas[
+            (self.marca_combobox.combobox.currentIndex())
+        ].marca_id
         descripcion = self.equipo_descripcion_text.toPlainText()
 
         if self.equipos:
             # Should allow editing the equipo model
             equipo = self.equipos_model.equipos[self.equipos_combobox.currentIndex()]
-            equipo.tipo_dispositivo = tipo_dispositivo
-            equipo.marca = marca
+            equipo.tipo_dispositivo_id = tipo_dispositivo_id
+            equipo.marca_id = marca_id
             equipo.descripcion = descripcion
             return equipo
 
         return Equipo(
-            tipo_dispositivo=tipo_dispositivo, marca=marca, descripcion=descripcion
+            tipo_dispositivo_id=tipo_dispositivo_id,
+            marca_id=marca_id,
+            descripcion=descripcion,
         )
