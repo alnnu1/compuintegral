@@ -2,7 +2,7 @@ from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import desc, select
 from sqlalchemy.orm import joinedload
 
-from ..models.cliente import Cliente
+from ..models.cliente import Cliente, Equipo
 from ..session_manager import session_manager
 
 

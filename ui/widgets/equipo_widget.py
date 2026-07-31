@@ -1,6 +1,7 @@
 import asyncio
 
 from PySide6.QtWidgets import (
+    QComboBox,
     QFormLayout,
     QInputDialog,
     QRadioButton,
@@ -11,7 +12,7 @@ from PySide6.QtWidgets import (
 from qasync import asyncSlot
 
 from db.models.equipo import Equipo
-from db.models_qt.equipo import MarcasModel, TiposDipositivoModel
+from db.models_qt.equipo import EquiposModel, MarcasModel, TiposDipositivoModel
 from ui.widgets import ComboBoxAddButton
 
 
@@ -21,14 +22,35 @@ class EquipoWidget(QWidget):
 
         self.equipos = equipos
 
-        layout_equipo = QFormLayout()
-        layout_equipo.setContentsMargins(0, 0, 0, 0)
+        form_layout = QFormLayout()
+        form_layout.setContentsMargins(0, 0, 0, 0)
 
-        layout_equipos = QVBoxLayout()
-        equipo_nuevo = QRadioButton("Crear un equipo nuevo")
-        equipo_existente = QRadioButton("Usar un equipo existente")
-        layout_equipos.addWidget(equipo_nuevo)
-        layout_equipos.addWidget(equipo_existente)
+        if equipos:
+            equipo_layout = QVBoxLayout()
+
+            equipo_nuevo_radio = QRadioButton("Crear un equipo nuevo")
+            equipo_nuevo_radio.setChecked(True)
+            equipo_nuevo_radio.toggled.connect(self.on_equipo_nuevo_checked)
+
+            self.equipos_model = EquiposModel()
+            self.equipos_model.cargar_equipos(equipos)
+
+            self.equipos_combobox = QComboBox()
+            self.equipos_combobox.setModel(self.equipos_model)
+            self.equipos_combobox.setCurrentIndex(0)
+            self.equipos_combobox.currentIndexChanged.connect(
+                self.equipos_combobox_index_changed
+            )
+
+            self.equipos_combobox.setVisible(False)
+            self.equipo_existente_radio = QRadioButton("Usar un equipo existente")
+            self.equipo_existente_radio.toggled.connect(self.on_equipo_existente_checked)
+
+            equipo_layout.addWidget(equipo_nuevo_radio)
+            equipo_layout.addWidget(self.equipo_existente_radio)
+            equipo_layout.addWidget(self.equipos_combobox)
+
+            form_layout.addRow("Equipo: ", equipo_layout)
 
         self.tipo_dispositivo_combobox = ComboBoxAddButton()
         self.tipo_dispositivo_model = TiposDipositivoModel()
@@ -42,24 +64,48 @@ class EquipoWidget(QWidget):
         self.marca_combobox.combobox.setModel(self.marca_model)
         self.marca_combobox.add_button.clicked.connect(self.agregar_marca)
 
-        # The items in the combobox gets updated once the model updates
-        asyncio.gather(
-            self.tipo_dispositivo_model.cargar_tipos_dispositivo(),
-            self.marca_model.cargar_marcas(),
-        )
-
         self.equipo_descripcion_text = QTextEdit()
 
-        layout_equipo.addRow("Equipo: ", layout_equipos)
-        layout_equipo.addRow("Tipo de dispositivo:", self.tipo_dispositivo_combobox)
-        layout_equipo.addRow("Marca del equipo:", self.marca_combobox)
+        # The items in the combobox gets updated once the model updates
+        asyncio.ensure_future(self.cargar_modelos())
+
+        form_layout.addRow("Tipo de dispositivo:", self.tipo_dispositivo_combobox)
+        form_layout.addRow("Marca del equipo:", self.marca_combobox)
 
         # TODO: Figure out how to make the text wrap
-        layout_equipo.addRow(
+        form_layout.addRow(
             "Descripción del \nequipo (opcional):", self.equipo_descripcion_text
         )
 
-        self.setLayout(layout_equipo)
+        self.setLayout(form_layout)
+
+    async def cargar_modelos(self):
+        await self.tipo_dispositivo_model.cargar_tipos_dispositivo()
+        await self.marca_model.cargar_marcas()
+
+        if self.equipos and self.equipo_existente_radio.isChecked():
+            self.equipos_combobox_index_changed(self.equipos_combobox.currentIndex())
+
+    def on_equipo_existente_checked(self, checked):
+        self.equipos_combobox.setVisible(checked)
+        if checked:
+            self.equipos_combobox_index_changed(self.equipos_combobox.currentIndex())
+
+    def on_equipo_nuevo_checked(self, checked):
+        self.tipo_dispositivo_combobox.combobox.setCurrentIndex(-1)
+        self.marca_combobox.combobox.setCurrentIndex(-1)
+        self.equipo_descripcion_text.setText("")
+
+    def equipos_combobox_index_changed(self, index):
+        equipo = self.equipos_model.equipos[index]
+        # Im gonna leave it like this, but it's a shortcut,
+        # it should find the model with the id and select it
+        self.tipo_dispositivo_combobox.combobox.setCurrentIndex(
+            equipo.tipo_dispositivo_id - 1
+        )
+        self.marca_combobox.combobox.setCurrentIndex(equipo.marca_id - 1)
+
+        self.equipo_descripcion_text.setText(equipo.descripcion)
 
     @asyncSlot()
     async def agregar_tipo_dispositivo(self):
@@ -94,16 +140,20 @@ class EquipoWidget(QWidget):
             )
 
     def obtener_equipo(self):
+        # Maybe is better to get the IDs instead
         tipo_dispositivo = self.tipo_dispositivo_model.tipos_dispositivo[
             (self.tipo_dispositivo_combobox.combobox.currentIndex())
         ]
         marca = self.marca_model.marcas[(self.marca_combobox.combobox.currentIndex())]
-        descripcion = self.equipo_descripcion_text.toPlainText().strip()
-        if not descripcion:
-            descripcion = None
+        descripcion = self.equipo_descripcion_text.toPlainText()
 
         if self.equipos:
-            pass
+            # Should allow editing the equipo model
+            equipo = self.equipos_model.equipos[self.equipos_combobox.currentIndex()]
+            equipo.tipo_dispositivo = tipo_dispositivo
+            equipo.marca = marca
+            equipo.descripcion = descripcion
+            return equipo
 
         return Equipo(
             tipo_dispositivo=tipo_dispositivo, marca=marca, descripcion=descripcion

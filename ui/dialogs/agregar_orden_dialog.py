@@ -76,10 +76,10 @@ class AgregarOrdenDialog(QDialog):
 
     def obtener_orden(self):
         cliente = self.cliente_widget.obtener_cliente()
+
         equipo = self.equipo_widget.obtener_equipo()
         equipo.propietario = cliente
 
-        orden = Orden(
+        return Orden(
             equipo=equipo, problema=self.orden_descripcion_text.toPlainText().strip()
         )
-        return orden

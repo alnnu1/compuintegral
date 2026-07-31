@@ -20,10 +20,18 @@ class EquiposModel(QAbstractListModel):
         equipo: Equipo = self.equipos[index.row()]
 
         if role == Qt.ItemDataRole.DisplayRole:
-            return equipo.nombre_equipo
+            # See if is more convinient to seperate on columns
+            return equipo.nombre_equipo + ": " + equipo.descripcion
 
         return None
 
+    # Is not based in cliente_id because it already queries the list
+    def cargar_equipos(self, equipos: list[Equipo]):
+        self.layoutAboutToBeChanged.emit()
+        self.equipos = equipos
+        self.layoutChanged.emit()
+
+    # Not used
     async def crear_equipo(
         self,
         cliente: Cliente,

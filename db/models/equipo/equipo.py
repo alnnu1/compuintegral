@@ -42,9 +42,3 @@ class Equipo(Base):
 
     # Nullable by default, the maximum length is a constant
     descripcion: Mapped[str | None] = mapped_column(String(DESCRIPTION_LENGHT))
-
-    # @validates("descripcion")
-    # def validar_descripcion(self, key, descripcion):
-    #     if not descripcion:
-    #         self.descripcion = None
-    #     self.descripcion = descripcion
