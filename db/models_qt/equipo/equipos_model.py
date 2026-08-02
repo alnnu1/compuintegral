@@ -1,8 +1,6 @@
 from PySide6.QtCore import QAbstractListModel, Qt
 
-from db.models import Cliente
-from db.models.equipo import Equipo, Marca, TipoDispositivo
-from db.session_manager import session_manager
+from db.models.equipo import Equipo
 
 
 class EquiposModel(QAbstractListModel):
@@ -21,7 +19,10 @@ class EquiposModel(QAbstractListModel):
 
         if role == Qt.ItemDataRole.DisplayRole:
             # See if is more convinient to seperate on columns
-            return equipo.nombre_equipo + ": " + equipo.descripcion
+            if equipo.descripcion:
+                return equipo.nombre_equipo + ": " + equipo.descripcion
+            else:
+                return equipo.nombre_equipo
 
         return None
 
@@ -29,23 +30,4 @@ class EquiposModel(QAbstractListModel):
     def cargar_equipos(self, equipos: list[Equipo]):
         self.layoutAboutToBeChanged.emit()
         self.equipos = equipos
-        self.layoutChanged.emit()
-
-    # Not used
-    async def crear_equipo(
-        self,
-        cliente: Cliente,
-        tipo_dispositivo: TipoDispositivo,
-        marca: Marca,
-        descripcion=None,
-    ):
-        self.layoutAboutToBeChanged.emit()
-        # Here goes the validation
-        equipo = Equipo(cliente, tipo_dispositivo, marca, descripcion)
-
-        async for session in session_manager.get_session():
-            session.add(equipo)
-            await session.commit()
-
-        self.equipos.append(equipo)
         self.layoutChanged.emit()

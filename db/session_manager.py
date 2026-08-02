@@ -1,3 +1,4 @@
+from qasync import asyncSlot
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -21,6 +22,7 @@ class SessionManager:
         # expire_on_commit value in https://github.com/sqlalchemy/sqlalchemy/discussions/11495
         self.session_factory = async_sessionmaker(self.engine, expire_on_commit=False)
 
+    @asyncSlot()
     async def close(self):
         if self.engine:
             await self.engine.dispose()

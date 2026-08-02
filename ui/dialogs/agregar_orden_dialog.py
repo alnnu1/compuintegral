@@ -33,8 +33,8 @@ class AgregarOrdenDialog(QDialog):
         layout_orden = QFormLayout()
         groupbox_orden = QGroupBox("Orden de servicio")
 
-        self.orden_descripcion_text = QTextEdit()
-        layout_orden.addRow("Problemas e \ninstrucciones:", self.orden_descripcion_text)
+        self.orden_problema_text = QTextEdit()
+        layout_orden.addRow("Problemas e \ninstrucciones:", self.orden_problema_text)
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
@@ -80,6 +80,4 @@ class AgregarOrdenDialog(QDialog):
         equipo = self.equipo_widget.obtener_equipo()
         equipo.propietario = cliente
 
-        return Orden(
-            equipo=equipo, problema=self.orden_descripcion_text.toPlainText()
-        )
+        return Orden(equipo=equipo, problema=self.orden_problema_text.toPlainText())

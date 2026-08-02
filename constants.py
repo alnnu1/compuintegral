@@ -9,12 +9,18 @@ COMPUFACIL_SCHEMA = "COMPUFACIL_SCHEMA"
 
 DRIVER_NAME = "mariadb+aiomysql"
 
-# Default environment variables values
+# Default environment variables values for the connection string
 DEFAULT_HOST = "localhost"
 DEFAULT_PORT = "3306"
 DEFAULT_USER = "root"
 DEFAULT_PASSWORD = "root"
 DEFAULT_SCHEMA = "compufacil"
+
+# Default login credentials for admin access
+DEFAULT_USER_LOGIN = "admin"
+DEFAULT_PUBLIC_USER = "Administrador"
+DEFAULT_PASSWORD_LOGIN = "admin123"
+DEFAULT_PHONE_NUMER_LOGIN = "5533332222"
 
 # Maximum lenght for common full names
 NAME_LENGHT = 50

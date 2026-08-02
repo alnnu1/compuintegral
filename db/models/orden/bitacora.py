@@ -24,6 +24,10 @@ class Bitacora(Base):
 
     registro: Mapped[str] = mapped_column(String(DESCRIPTION_LENGHT))
 
-    fecha_registro: Mapped[DateTime] = mapped_column(
+    _fecha_registro: Mapped[DateTime] = mapped_column(
         DateTime, server_default=func.now()
     )
+
+    @property
+    def fecha_ingreso(self):
+        return str(self._fecha_ingreso)

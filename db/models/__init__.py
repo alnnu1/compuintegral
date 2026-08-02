@@ -4,4 +4,3 @@ from .empleado import Empleado
 from .equipo import *
 from .orden import *
 
-__all__ = ["Base", "Cliente", "Equipo", "Marca", "Orden", "TipoDispositivo"]

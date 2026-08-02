@@ -5,6 +5,7 @@ from constants import DESCRIPTION_LENGHT
 
 from ..base import Base
 from ..equipo import Equipo
+from .bitacora import Bitacora
 
 
 class Orden(Base):
@@ -23,14 +24,16 @@ class Orden(Base):
     equipo_id: Mapped[int] = mapped_column(ForeignKey("equipos.equipo_id"))
     equipo: Mapped[Equipo] = relationship(lazy="joined")
 
-    fecha_ingreso: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+    bitacoras: Mapped[list[Bitacora]] = relationship()
+
+    _fecha_ingreso: Mapped[DateTime] = mapped_column(
+        DateTime, server_default=func.now()
+    )
 
     @property
-    def fecha_ingreso_format(self):
-        """Formatea la fecha de ingreso de la orden"""
-
+    def fecha_ingreso(self):
         # return str(self.fecha_ingreso.strftime("%m/%d/%Y %I:%M %p"))
-        return str(self.fecha_ingreso)
+        return str(self._fecha_ingreso)
 
     problema: Mapped[str] = mapped_column(String(DESCRIPTION_LENGHT))
 

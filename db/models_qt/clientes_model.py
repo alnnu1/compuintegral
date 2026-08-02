@@ -84,5 +84,5 @@ class ClientesModel(QAbstractTableModel):
             session.add(cliente)
             await session.commit()
 
-        self.clientes.append(cliente)
+        await self.cargar_clientes()
         self.layoutChanged.emit()

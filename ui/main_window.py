@@ -3,7 +3,6 @@ import asyncio
 from os.path import abspath
 
 from PySide6.QtCore import QPoint, Qt
-from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QDialog,
@@ -14,24 +13,27 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMenu,
     QMenuBar,
+    QStatusBar,
     QTableView,
     QToolBar,
 )
 from qasync import asyncSlot, asyncWrap
 
-from db.models import Cliente, Orden
+from db.models import Cliente, Empleado, Orden
 from db.models_qt import ClientesModel, OrdenesModel
-from db.session_manager import session_manager
-from ui.dialogs import AgregarOrdenDialog, CrearClienteDialog
-from utils import print_orden
+from ui.dialogs import AgregarOrdenDialog, BitacoraDialog, CrearClienteDialog
+from utils.print_orden import print_orden
 
 
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, empleado: Empleado):
         super().__init__()
         self.showMaximized()
 
-        # This would be normally in the configuration of the program
+        self.empleado = empleado
+
+        # TODO: Check if the top bar changes in Windows
+        self.setDocumentMode(True)
 
         self.clientes_modelo = ClientesModel()
         self.ordenes_modelo = OrdenesModel()
@@ -39,6 +41,7 @@ class MainWindow(QMainWindow):
         self.populate_sidebar()
         self.populate_menubar()
         self.populate_toolbar()
+        self.populate_statusbar()
 
         self.table = QTableView()
         self.table.setModel(self.clientes_modelo)
@@ -105,6 +108,14 @@ class MainWindow(QMainWindow):
         dockwidget.setWidget(toolbar)
         self.addDockWidget(Qt.TopDockWidgetArea, dockwidget)
 
+    def populate_statusbar(self):
+        statusbar = QStatusBar()
+
+        usuario_label = QLabel(f"Usuario actual: {self.empleado.nombre_publico}")
+
+        statusbar.addPermanentWidget(usuario_label)
+        self.setStatusBar(statusbar)
+
     @asyncSlot()
     async def show_context_menu(self, pos: QPoint):
         index = self.table.indexAt(pos)
@@ -113,29 +124,34 @@ class MainWindow(QMainWindow):
 
         context_menu = QMenu()
 
-        action_orden_cliente_existente = QAction(
-            "Agregar Orden de Servicio para este Cliente", self
-        )
-        action_orden_cliente_existente.triggered.connect(
-            lambda: self.dialog_agregar_orden_index(index)
-        )
-        context_menu.addAction(action_orden_cliente_existente)
-
-        action_imprimir_orden = QAction("Imprimir la orden de servicio", self)
-        action_imprimir_orden.triggered.connect(
-            lambda: self.imprimir_orden_index(index)
+        context_menu.addAction(
+            "Agregar Orden de Servicio para este Cliente",
+            lambda: self.dialog_agregar_orden_index(index),
         )
 
         match self.sidebar_menu.currentRow():
+            case 0:
+                # Necesita ser administrador
+                context_menu.addAction("Agregar este Cliente como Empleado")
             case 1:
-                context_menu.addAction("Agregar Orden de Servicio para este Equipo")
                 context_menu.addAction(
-                    "Agregar una Bitacora para esta Orden de Servicio"
+                    "Agregar una Bitacora para esta Orden de Servicio",
+                    lambda: self.dialog_agregar_bitacora(index),
                 )
-                context_menu.addAction(action_imprimir_orden)
-                context_menu.addAction("Ver mas información sobre el Orden de Servicio")
+                context_menu.addAction(
+                    "Imprimir la Orden de Servicio",
+                    lambda: self.imprimir_orden_index(index),
+                )
 
         context_menu.exec(self.table.viewport().mapToGlobal(pos))
+
+    @asyncSlot()
+    async def dialog_agregar_bitacora(self, index):
+        orden = await self.ordenes_modelo.obtener_orden_index(
+            index, cargar_bitacoras=True
+        )
+        dlg = BitacoraDialog(orden)
+        dlg.exec()
 
     @asyncSlot()
     async def imprimir_orden_index(self, index):
@@ -162,7 +178,11 @@ class MainWindow(QMainWindow):
         if result == QDialog.DialogCode.Accepted:
             nueva_orden = dlg.obtener_orden()
             await self.ordenes_modelo.agregar_orden(nueva_orden)
-            await self.clientes_modelo.agregar_cliente(nueva_orden.equipo.propietario)
+            # Not update unless is in the clientes tab
+            if self.sidebar_menu.currentRow() == 0:
+                await self.clientes_modelo.agregar_cliente(
+                    nueva_orden.equipo.propietario
+                )
             await self.imprimir_orden(nueva_orden)
 
     @asyncSlot()
@@ -190,7 +210,3 @@ class MainWindow(QMainWindow):
             case 1:
                 self.table.setModel(self.ordenes_modelo)
                 await self.ordenes_modelo.cargar_ordenes()
-
-    @asyncSlot()
-    async def close_app(self):
-        await session_manager.close()

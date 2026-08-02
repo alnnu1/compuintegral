@@ -1,6 +1,6 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
 from sqlalchemy import desc, select
-from sqlalchemy.orm import joinedload
+from sqlalchemy.orm import joinedload, selectinload
 
 from ..models import Cliente, Orden
 from ..session_manager import session_manager
@@ -12,9 +12,9 @@ class OrdenesModel(QAbstractTableModel):
         self.ordenes = []
         self.headers = [
             "Nombre del cliente",
+            "Fecha de ingreso",
             "Equipo",
             "Descripción del problema",
-            "Fecha de ingreso",
         ]
 
     def rowCount(self, parent=None):
@@ -33,11 +33,11 @@ class OrdenesModel(QAbstractTableModel):
                 case 0:
                     return orden.equipo.propietario.nombre
                 case 1:
-                    return orden.equipo.nombre_equipo
+                    return orden.fecha_ingreso
                 case 2:
-                    return orden.problema
+                    return orden.equipo.nombre_equipo
                 case 3:
-                    return orden.fecha_ingreso_format
+                    return orden.problema
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         if role == Qt.ItemDataRole.DisplayRole:
@@ -75,9 +75,9 @@ class OrdenesModel(QAbstractTableModel):
                 )
         self.layoutChanged.emit()
 
-    async def obtener_orden_index(self, index):
+    async def obtener_orden_index(self, index, cargar_bitacoras=False):
         """
-        Obtiene el cliente indicado por el index, actualiza la orden
+        Obtiene la orden indicado por el index, actualiza la orden
         en caso de algun cambio
         """
         if not index.isValid():
@@ -86,7 +86,11 @@ class OrdenesModel(QAbstractTableModel):
         orden_id = self.ordenes[index.row()].orden_id
 
         async for session in session_manager.get_session():
-            orden = await session.get(Orden, orden_id)
+            stmt = select(Orden).where(Orden.orden_id == orden_id)
+            if cargar_bitacoras:
+                stmt = stmt.options(selectinload(Orden.bitacoras))
+            result = await session.scalars(stmt)
+            orden = result.first()
 
         return orden
 
@@ -129,6 +133,7 @@ class OrdenesModel(QAbstractTableModel):
         async for session in session_manager.get_session():
             session.add(orden)
             await session.commit()
+            await session.refresh(orden)
 
-        self.ordenes.append(orden)
+        await self.cargar_ordenes()
         self.layoutChanged.emit()

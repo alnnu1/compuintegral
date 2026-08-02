@@ -96,7 +96,7 @@ class EquipoWidget(QWidget):
     def on_equipo_nuevo_checked(self, checked):
         self.tipo_dispositivo_combobox.combobox.setCurrentIndex(-1)
         self.marca_combobox.combobox.setCurrentIndex(-1)
-        self.equipo_descripcion_text.setText("")
+        self.equipo_descripcion_text.clear()
 
     def equipos_combobox_index_changed(self, index):
         equipo = self.equipos_model.equipos[index]

@@ -21,7 +21,7 @@ async def print_orden(self, orden: Orden, template_path: str):
     output = await template.render_async(
         orden_id=orden.orden_id,
         orden_problema=orden.problema,
-        orden_fecha=orden.fecha_ingreso_format,
+        orden_fecha=orden.fecha_ingreso,
         equipo_nombre=orden.equipo.nombre_equipo,
         equipo_descripcion=orden.equipo.descripcion,
         cliente_nombre=orden.equipo.propietario.nombre,
