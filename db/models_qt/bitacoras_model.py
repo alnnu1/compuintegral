@@ -8,7 +8,7 @@ class BitacorasModel(QAbstractTableModel):
     def __init__(self):
         super().__init__()
         self.bitacoras = []
-        self.headers = ["Responsable", "Fecha de registro", "Registro"]
+        self.headers = ["Fecha de registro", "Responsable", "Registro"]
 
     def rowCount(self, parent=None):
         return len(self.bitacoras)
@@ -26,10 +26,10 @@ class BitacorasModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.DisplayRole:
             match col:
                 case 0:
-                    return bitacora.fecha_ingreso
+                    return bitacora.fecha_registro
                 case 1:
-                    return bitacora.propietario.nombre_publico
-                case 3:
+                    return bitacora.responsable.nombre_publico
+                case 2:
                     return bitacora.registro
 
         return None
@@ -42,9 +42,9 @@ class BitacorasModel(QAbstractTableModel):
             return self.headers[section]
         return None
 
-    def sort(self, col, order):
-        self.layoutAboutToBeChanged.emit()
-        self.layoutChanged.emit()
+    # def sort(self, col, order):
+    #     self.layoutAboutToBeChanged.emit()
+    #     self.layoutChanged.emit()
 
     def cargar_bitacora(self, bitacoras: list[Bitacora]) -> None:
         self.layoutAboutToBeChanged.emit()
@@ -57,5 +57,5 @@ class BitacorasModel(QAbstractTableModel):
             session.add(bitacora)
             await session.commit()
 
-        await self.bitacoras.append(bitacora)
+        self.bitacoras.append(bitacora)
         self.layoutChanged.emit()

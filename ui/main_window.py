@@ -150,8 +150,8 @@ class MainWindow(QMainWindow):
         orden = await self.ordenes_modelo.obtener_orden_index(
             index, cargar_bitacoras=True
         )
-        dlg = BitacoraDialog(orden)
-        dlg.exec()
+        dlg = BitacoraDialog(orden, self.empleado)
+        await asyncWrap(lambda: dlg.exec())
 
     @asyncSlot()
     async def imprimir_orden_index(self, index):

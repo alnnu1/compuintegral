@@ -3,4 +3,3 @@ from .cliente import Cliente
 from .empleado import Empleado
 from .equipo import *
 from .orden import *
-

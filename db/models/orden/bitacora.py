@@ -20,7 +20,7 @@ class Bitacora(Base):
     orden_id: Mapped[int] = mapped_column(ForeignKey("ordenes.orden_id"))
 
     empleado_id: Mapped[int] = mapped_column(ForeignKey("empleados.empleado_id"))
-    responsable: Mapped[Empleado] = relationship()
+    responsable: Mapped[Empleado] = relationship(lazy="joined")
 
     registro: Mapped[str] = mapped_column(String(DESCRIPTION_LENGHT))
 
@@ -29,5 +29,5 @@ class Bitacora(Base):
     )
 
     @property
-    def fecha_ingreso(self):
-        return str(self._fecha_ingreso)
+    def fecha_registro(self):
+        return str(self._fecha_registro)
