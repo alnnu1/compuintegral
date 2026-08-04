@@ -15,7 +15,7 @@ from db.models.empleado import obtener_empleado_usuario
 class LoginDialog(QDialog):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Inicio de sesión")
+        self.setWindowTitle(self.tr("Login"))
 
         self.user_field = QLineEdit()
         self.user_field.setMaxLength(USER_LENGTH)
@@ -25,8 +25,8 @@ class LoginDialog(QDialog):
         self.password_field.setMaxLength(PASSWORD_LENGTH)
 
         form_layout = QFormLayout()
-        form_layout.addRow("Usuario:", self.user_field)
-        form_layout.addRow("Contraseña:", self.password_field)
+        form_layout.addRow(self.tr("User:"), self.user_field)
+        form_layout.addRow(self.tr("Password:"), self.password_field)
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Close | QDialogButtonBox.StandardButton.Ok
@@ -56,6 +56,6 @@ class LoginDialog(QDialog):
             # Consider using a logging mechanism for failed passwords
             QMessageBox.critical(
                 self,
-                "Usuario/Contraseña incorrecta",
-                "El usuario o contraseña son incorrectos",
+                self.tr("User/Password are incorrect"),
+                self.tr("The user or the password are incorrect"),
             )

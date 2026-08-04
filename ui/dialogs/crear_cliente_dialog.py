@@ -10,7 +10,7 @@ from ui.widgets.cliente_widget import ClienteWidget
 class CrearClienteDialog(QDialog):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Agregar cliente")
+        self.setWindowTitle(self.tr("Add a client"))
         layout = QVBoxLayout(self)
 
         self.cliente_widget = ClienteWidget()

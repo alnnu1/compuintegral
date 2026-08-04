@@ -10,7 +10,7 @@ class ClienteWidget(QWidget):
 
         self.cliente = cliente
 
-        form_layout = QFormLayout()
+        form_layout = QFormLayout(self)
         form_layout.setContentsMargins(0, 0, 0, 0)
 
         if self.cliente:
@@ -18,17 +18,17 @@ class ClienteWidget(QWidget):
             id_line.setReadOnly(True)
             id_line.setText(str(self.cliente.cliente_id))
 
-            form_layout.addRow("ID del Cliente:", id_line)
+            form_layout.addRow(self.tr("ID of the Client"), id_line)
 
         self.nombre_line = QLineEdit()
         self.nombre_line.setMaxLength(NAME_LENGHT)
-        form_layout.addRow("Nombre:", self.nombre_line)
+        form_layout.addRow(self.tr("Name:"), self.nombre_line)
 
         self.telefono_line = QLineEdit()
         # Show the format for phone numbers
         self.telefono_line.setPlaceholderText("##########")
         self.telefono_line.setMaxLength(PHONE_LENGHT)
-        form_layout.addRow("Numero de celular:", self.telefono_line)
+        form_layout.addRow(self.tr("Phone Number:"), self.telefono_line)
 
         if self.cliente:
             self.nombre_line.setText(self.cliente.nombre)

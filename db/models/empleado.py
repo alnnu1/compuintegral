@@ -1,12 +1,11 @@
 from argon2 import PasswordHasher
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, func, select
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import Boolean, DateTime, String, func, select
+from sqlalchemy.orm import Mapped, mapped_column
 
 from constants import NAME_LENGHT, USER_LENGTH
 
 from ..session_manager import session_manager
 from .base import Base
-from .cliente import Cliente
 
 
 class Empleado(Base):
@@ -20,9 +19,6 @@ class Empleado(Base):
     ph = PasswordHasher()
 
     empleado_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-
-    cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
-    cliente: Mapped[Cliente] = relationship()
 
     # Usuario para iniciar sesión
     usuario: Mapped[str] = mapped_column(String(USER_LENGTH), unique=True)

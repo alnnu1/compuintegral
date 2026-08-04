@@ -1,6 +1,10 @@
 import asyncio
 
-from PySide6.QtWidgets import QApplication, QDialog
+from PySide6.QtCore import QLocale, QTranslator
+from PySide6.QtWidgets import (
+    QApplication,
+    QDialog,
+)
 from qasync import QEventLoop, asyncWrap
 
 from constants import APPLICATION_NAME
@@ -12,12 +16,17 @@ from ui.main_window import MainWindow
 if __name__ == "__main__":
     app = QApplication()
 
+    translator = QTranslator(app)
+    path = "./translations"
+    if translator.load(QLocale(), "compufacil", "_", path):
+        app.installTranslator(translator)
+
     # TODO: Check if display name is set only using setApplicationName()
     QApplication.setApplicationName(APPLICATION_NAME)
     QApplication.setOrganizationName(APPLICATION_NAME)
     QApplication.setApplicationName(APPLICATION_NAME)
 
-    # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
+        # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
     # QAsyncio seems to not implement connections to external services based on this
     # `NotImplementedError: QAsyncioEventLoop.create_connection() is not implemented
     event_loop = QEventLoop(app)

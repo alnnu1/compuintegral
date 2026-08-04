@@ -21,9 +21,9 @@ class AgregarOrdenDialog(QDialog):
         self.cliente_existente = cliente_existente
 
         if self.cliente_existente:
-            self.setWindowTitle("Agregar Orden de Servicio para un Cliente Existente")
+            self.setWindowTitle(self.tr("Add a Service Order for an existing Client"))
         else:
-            self.setWindowTitle("Agregar Orden de Servicio")
+            self.setWindowTitle(self.tr("Add a Service Order"))
 
         layout = QVBoxLayout(self)
 
@@ -31,10 +31,11 @@ class AgregarOrdenDialog(QDialog):
         self.populate_equipo()
 
         layout_orden = QFormLayout()
-        groupbox_orden = QGroupBox("Orden de servicio")
 
         self.orden_problema_text = QTextEdit()
-        layout_orden.addRow("Problemas e \ninstrucciones:", self.orden_problema_text)
+        layout_orden.addRow(
+            self.tr("Problems and instructions:"), self.orden_problema_text
+        )
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
@@ -43,6 +44,7 @@ class AgregarOrdenDialog(QDialog):
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
 
+        groupbox_orden = QGroupBox(self.tr("Service Order"))
         groupbox_orden.setLayout(layout_orden)
 
         layout.addWidget(self.groupbox_cliente)
@@ -52,7 +54,7 @@ class AgregarOrdenDialog(QDialog):
 
     def populate_cliente(self):
         layout_cliente = QVBoxLayout()
-        self.groupbox_cliente = QGroupBox("Información del cliente")
+        self.groupbox_cliente = QGroupBox(self.tr("Client Information"))
 
         self.cliente_widget = ClienteWidget(self.cliente_existente)
 
@@ -61,7 +63,7 @@ class AgregarOrdenDialog(QDialog):
 
     def populate_equipo(self):
         layout_equipo = QVBoxLayout()
-        self.groupbox_equipo = QGroupBox("Información del equipo")
+        self.groupbox_equipo = QGroupBox(self.tr("Device Information"))
 
         if self.cliente_existente:
             self.equipo_widget = EquipoWidget(self.cliente_existente.equipos)

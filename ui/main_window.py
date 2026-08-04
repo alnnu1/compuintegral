@@ -45,21 +45,32 @@ class MainWindow(QMainWindow):
 
         self.table = QTableView()
         self.table.setModel(self.clientes_modelo)
+
         self.table.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.table.setWordWrap(True)
+
+        self.table.setStyleSheet("""
+            QTableView::item {
+                padding: 6px, 2px;
+            }
+        """)
+
         self.table.customContextMenuRequested.connect(self.show_context_menu)
         self.table.setAlternatingRowColors(True)
         self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.table.horizontalHeader().setStretchLastSection(True)
         self.table.setSortingEnabled(True)
 
         # Resize to make the available space
         horizontal_header = self.table.horizontalHeader()
         horizontal_header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        horizontal_header.sectionResized.connect(
+            lambda: self.table.resizeRowsToContents()
+        )
+        horizontal_header.setStretchLastSection(True)
         horizontal_header.setSectionsMovable(True)
         horizontal_header.setSortIndicatorClearable(True)
-
-        vertical_header = self.table.verticalHeader()
-        vertical_header.setSortIndicatorClearable(True)
 
         self.setCentralWidget(self.table)
 
@@ -67,13 +78,15 @@ class MainWindow(QMainWindow):
         asyncio.ensure_future(self.sidebar_menu_changed())
 
     def populate_menubar(self):
-        agregar_submenu = QMenu("Agregar")
-        agregar_submenu.addAction("Cliente", self.dialog_crear_cliente)
-        agregar_submenu.addAction("Orden de servicio", self.dialog_agregar_orden)
+        agregar_submenu = QMenu(self.tr("Add"))
+        agregar_submenu.addAction(self.tr("Client"), self.dialog_crear_cliente)
+        agregar_submenu.addAction(self.tr("Service Order"), self.dialog_agregar_orden)
+        agregar_submenu.addSection(self.tr("Administrator Tools"))
+        agregar_submenu.addAction(self.tr("Employee"))
 
         menubar = QMenuBar()
         menubar.addMenu(agregar_submenu)
-        menubar.addMenu("Configuración")
+        menubar.addMenu(self.tr("Settings"))
 
         self.setMenuBar(menubar)
 
@@ -81,8 +94,8 @@ class MainWindow(QMainWindow):
         dockwidget = QDockWidget()
 
         self.sidebar_menu = QListWidget()
-        self.sidebar_menu.addItem("Clientes")
-        self.sidebar_menu.addItem("Ordenes de servicio")
+        self.sidebar_menu.addItem(self.tr("Clients"))
+        self.sidebar_menu.addItem(self.tr("Service Orders"))
 
         dockwidget.setAllowedAreas(Qt.LeftDockWidgetArea)
         dockwidget.setWidget(self.sidebar_menu)
@@ -95,13 +108,13 @@ class MainWindow(QMainWindow):
     def populate_toolbar(self):
         dockwidget = QDockWidget()
         toolbar = QToolBar()
-        toolbar.addAction("Agregar", self.agregar_boton_clicked)
-        toolbar.addAction("Modificar")
+        toolbar.addAction(self.tr("Add"), self.agregar_boton_clicked)
+        toolbar.addAction(self.tr("Modify"))
 
         toolbar.addSeparator()
 
         buscar_texto = QLabel()
-        buscar_texto.setText("Buscar: ")
+        buscar_texto.setText(self.tr("Search:"))
 
         toolbar.addWidget(buscar_texto)
 
@@ -111,7 +124,7 @@ class MainWindow(QMainWindow):
     def populate_statusbar(self):
         statusbar = QStatusBar()
 
-        usuario_label = QLabel(f"Usuario actual: {self.empleado.nombre_publico}")
+        usuario_label = QLabel(self.tr(f"Current User: {self.empleado.nombre_publico}"))
 
         statusbar.addPermanentWidget(usuario_label)
         self.setStatusBar(statusbar)
@@ -125,21 +138,18 @@ class MainWindow(QMainWindow):
         context_menu = QMenu()
 
         context_menu.addAction(
-            "Agregar Orden de Servicio para este Cliente",
+            self.tr("Add Service Order for this Client"),
             lambda: self.dialog_agregar_orden_index(index),
         )
 
         match self.sidebar_menu.currentRow():
-            case 0:
-                # Necesita ser administrador
-                context_menu.addAction("Agregar este Cliente como Empleado")
             case 1:
                 context_menu.addAction(
-                    "Agregar una Bitacora para esta Orden de Servicio",
+                    self.tr("Add a Log for this Service Order"),
                     lambda: self.dialog_agregar_bitacora(index),
                 )
                 context_menu.addAction(
-                    "Imprimir la Orden de Servicio",
+                    self.tr("Print a Service Order"),
                     lambda: self.imprimir_orden_index(index),
                 )
 
@@ -210,3 +220,4 @@ class MainWindow(QMainWindow):
             case 1:
                 self.table.setModel(self.ordenes_modelo)
                 await self.ordenes_modelo.cargar_ordenes()
+        self.table.resizeRowsToContents()

@@ -12,7 +12,7 @@ class ComboBoxAddButton(QWidget):
 
         # Consider using another text for the add button
         # Consider custom QDialog for the dialog pop-up
-        self.add_button = QPushButton("Agregar...")
+        self.add_button = QPushButton(self.tr("Add..."))
 
         horizontal_layout.addWidget(self.combobox, stretch=1)
         horizontal_layout.addWidget(self.add_button)

@@ -8,7 +8,7 @@ class BitacorasModel(QAbstractTableModel):
     def __init__(self):
         super().__init__()
         self.bitacoras = []
-        self.headers = ["Fecha de registro", "Responsable", "Registro"]
+        self.headers = [self.tr("Entry Date"), self.tr("Responsible"), self.tr("Log")]
 
     def rowCount(self, parent=None):
         return len(self.bitacoras)

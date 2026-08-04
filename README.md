@@ -26,6 +26,6 @@ en este caso directamente en SQLAlchemy; Para validación de syntax o que no rea
 - Ver como usar `typing` para anotar funciones
 - Agregar archivo nativo de traducción de Qt para español, con el fin de tener una consistencia en los textos y permitir corregir errores gramaticales
 - Considerar usar QML en algún momento
-- Checar el nombramiento de variables, comentarios, etc. para decidir entre español o inglés.
+- Reescribir todo en ingles, dejando UI en español
 - Hacer la validación de fields
 - Arreglar las tablas para que sea útil utilizarlas en el menú principal

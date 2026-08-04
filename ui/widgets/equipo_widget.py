@@ -28,7 +28,7 @@ class EquipoWidget(QWidget):
         if equipos:
             equipo_layout = QVBoxLayout()
 
-            equipo_nuevo_radio = QRadioButton("Crear un equipo nuevo")
+            equipo_nuevo_radio = QRadioButton(self.tr("Create a new device"))
             equipo_nuevo_radio.setChecked(True)
             equipo_nuevo_radio.toggled.connect(self.on_equipo_nuevo_checked)
 
@@ -43,7 +43,9 @@ class EquipoWidget(QWidget):
             )
 
             self.equipos_combobox.setVisible(False)
-            self.equipo_existente_radio = QRadioButton("Usar un equipo existente")
+            self.equipo_existente_radio = QRadioButton(
+                self.tr("Use an existing device")
+            )
             self.equipo_existente_radio.toggled.connect(
                 self.on_equipo_existente_checked
             )
@@ -52,7 +54,7 @@ class EquipoWidget(QWidget):
             equipo_layout.addWidget(self.equipo_existente_radio)
             equipo_layout.addWidget(self.equipos_combobox)
 
-            form_layout.addRow("Equipo: ", equipo_layout)
+            form_layout.addRow(self.tr("Device:"), equipo_layout)
 
         self.tipo_dispositivo_combobox = ComboBoxAddButton()
         self.tipo_dispositivo_model = TiposDipositivoModel()
@@ -71,12 +73,13 @@ class EquipoWidget(QWidget):
         # The items in the combobox gets updated once the model updates
         asyncio.ensure_future(self.cargar_modelos())
 
-        form_layout.addRow("Tipo de dispositivo:", self.tipo_dispositivo_combobox)
-        form_layout.addRow("Marca del equipo:", self.marca_combobox)
+        form_layout.addRow(self.tr("Type of device:"), self.tipo_dispositivo_combobox)
+        form_layout.addRow(self.tr("Brand of the device"), self.marca_combobox)
 
         # TODO: Figure out how to make the text wrap
         form_layout.addRow(
-            "Descripción del \nequipo (opcional):", self.equipo_descripcion_text
+            self.tr("Description of the device (optional):"),
+            self.equipo_descripcion_text,
         )
 
         self.setLayout(form_layout)
@@ -113,8 +116,8 @@ class EquipoWidget(QWidget):
     async def agregar_tipo_dispositivo(self):
         text, ok = QInputDialog.getText(
             self,
-            "Agregar un Tipo de Dispositivo",
-            "Ingrese un nuevo tipo de dispositivo:",
+            self.tr("Add a new Type of Device"),
+            self.tr("Insert a new type of device:"),
         )
         text = text.strip()
 
@@ -130,8 +133,8 @@ class EquipoWidget(QWidget):
     async def agregar_marca(self):
         text, ok = QInputDialog.getText(
             self,
-            "Agregar una marca",
-            "Ingrese una nueva marca:",
+            self.tr("Add a new Brand"),
+            self.tr("Insert a new brand name:"),
         )
         text = text.strip()
 
@@ -151,7 +154,7 @@ class EquipoWidget(QWidget):
         ].marca_id
         descripcion = self.equipo_descripcion_text.toPlainText()
 
-        if self.equipos:
+        if self.equipos and self.equipo_existente_radio.isChecked():
             # Should allow editing the equipo model
             equipo = self.equipos_model.equipos[self.equipos_combobox.currentIndex()]
             equipo.tipo_dispositivo_id = tipo_dispositivo_id

@@ -19,8 +19,7 @@ DEFAULT_SCHEMA = "compufacil"
 # Default login credentials for admin access
 DEFAULT_USER_LOGIN = "admin"
 DEFAULT_PUBLIC_USER = "Administrador"
-DEFAULT_PASSWORD_LOGIN = "admin123"
-DEFAULT_PHONE_NUMER_LOGIN = "5533332222"
+DEFAULT_PASSWORD_LOGIN = "admin"
 
 # Maximum lenght for common full names
 NAME_LENGHT = 50

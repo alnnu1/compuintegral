@@ -10,7 +10,7 @@ class ClientesModel(QAbstractTableModel):
     def __init__(self):
         super().__init__()
         self.clientes = []
-        self.headers = ["Nombre", "Numero de celular"]
+        self.headers = [self.tr("Name"), self.tr("Phone Number")]
 
     def rowCount(self, parent=None):
         return len(self.clientes)

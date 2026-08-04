@@ -11,10 +11,10 @@ class OrdenesModel(QAbstractTableModel):
         super().__init__()
         self.ordenes = []
         self.headers = [
-            "Nombre del cliente",
-            "Fecha de ingreso",
-            "Equipo",
-            "Descripción del problema",
+            self.tr("Client Name"),
+            self.tr("Entry Date"),
+            self.tr("Device"),
+            self.tr("Order Description"),
         ]
 
     def rowCount(self, parent=None):
