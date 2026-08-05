@@ -37,7 +37,7 @@ if __name__ == "__main__":
 
     async def open_login_dialog():
         await create_db()
-        # Return authentication for Empleados
+        # Return authentication result for Empleados
         return await asyncWrap(lambda: login_dialog.exec())
 
     result = event_loop.run_until_complete(open_login_dialog())

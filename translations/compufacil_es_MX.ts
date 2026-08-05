@@ -202,7 +202,7 @@
     <name>MainWindow</name>
     <message>
         <location filename="../ui/main_window.py" line="81"/>
-        <location filename="../ui/main_window.py" line="111"/>
+        <location filename="../ui/main_window.py" line="112"/>
         <source>Add</source>
         <translation>Agregar</translation>
     </message>
@@ -232,42 +232,46 @@
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="97"/>
+        <location filename="../ui/main_window.py" line="98"/>
         <source>Clients</source>
         <translation>Clientes</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="98"/>
+        <location filename="../ui/main_window.py" line="99"/>
         <source>Service Orders</source>
         <translation>Ordenes de Servicio</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="112"/>
+        <location filename="../ui/main_window.py" line="113"/>
         <source>Modify</source>
         <translation>Modificar</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="117"/>
+        <location filename="../ui/main_window.py" line="118"/>
         <source>Search:</source>
         <translation>Buscar:</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="127"/>
-        <source>Current User: {self.empleado.nombre_publico}</source>
-        <translation>Usuario Actual: {self.empleado.nombre_publico}</translation>
+        <location filename="../ui/main_window.py" line="129"/>
+        <source>Current User:</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="141"/>
+        <source>Current User: {self.empleado.nombre_publico}</source>
+        <translation type="vanished">Usuario Actual: {self.empleado.nombre_publico}</translation>
+    </message>
+    <message>
+        <location filename="../ui/main_window.py" line="144"/>
         <source>Add Service Order for this Client</source>
         <translation>Agregar un nuevo Orden de Servicio a este Cliente</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="148"/>
+        <location filename="../ui/main_window.py" line="151"/>
         <source>Add a Log for this Service Order</source>
         <translation>Agregar un nuevo Registro para esta Orden de Servicio</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="152"/>
+        <location filename="../ui/main_window.py" line="155"/>
         <source>Print a Service Order</source>
         <translation>Imprimir la Orden de Servicio</translation>
     </message>

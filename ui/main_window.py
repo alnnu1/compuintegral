@@ -20,8 +20,13 @@ from PySide6.QtWidgets import (
 from qasync import asyncSlot, asyncWrap
 
 from db.models import Cliente, Empleado, Orden
-from db.models_qt import ClientesModel, OrdenesModel
-from ui.dialogs import AgregarOrdenDialog, BitacoraDialog, CrearClienteDialog
+from db.models_qt import ClientesModel, OrdenesModel, EmpleadosModel
+from ui.dialogs import (
+    AgregarOrdenDialog,
+    BitacoraDialog,
+    CrearClienteDialog,
+    EmpleadoDialog,
+)
 from utils.print_orden import print_orden
 
 
@@ -37,6 +42,7 @@ class MainWindow(QMainWindow):
 
         self.clientes_modelo = ClientesModel()
         self.ordenes_modelo = OrdenesModel()
+        self.empleados_modelo = EmpleadosModel()
 
         self.populate_sidebar()
         self.populate_menubar()
@@ -82,7 +88,7 @@ class MainWindow(QMainWindow):
         agregar_submenu.addAction(self.tr("Client"), self.dialog_crear_cliente)
         agregar_submenu.addAction(self.tr("Service Order"), self.dialog_agregar_orden)
         agregar_submenu.addSection(self.tr("Administrator Tools"))
-        agregar_submenu.addAction(self.tr("Employee"))
+        agregar_submenu.addAction(self.tr("Employee"), self.dialog_crear_empleado)
 
         menubar = QMenuBar()
         menubar.addMenu(agregar_submenu)
@@ -94,8 +100,10 @@ class MainWindow(QMainWindow):
         dockwidget = QDockWidget()
 
         self.sidebar_menu = QListWidget()
+        # Search the plural form in translations
         self.sidebar_menu.addItem(self.tr("Clients"))
         self.sidebar_menu.addItem(self.tr("Service Orders"))
+        self.sidebar_menu.addItem(self.tr("Employees"))
 
         dockwidget.setAllowedAreas(Qt.LeftDockWidgetArea)
         dockwidget.setWidget(self.sidebar_menu)
@@ -124,7 +132,9 @@ class MainWindow(QMainWindow):
     def populate_statusbar(self):
         statusbar = QStatusBar()
 
-        usuario_label = QLabel(self.tr(f"Current User: {self.empleado.nombre_publico}"))
+        usuario_label = QLabel(
+            self.tr("Current User:") + " " + self.empleado.nombre_publico
+        )
 
         statusbar.addPermanentWidget(usuario_label)
         self.setStatusBar(statusbar)
@@ -154,6 +164,11 @@ class MainWindow(QMainWindow):
                 )
 
         context_menu.exec(self.table.viewport().mapToGlobal(pos))
+
+    def dialog_crear_empleado(self):
+        dlg = EmpleadoDialog()
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            pass
 
     @asyncSlot()
     async def dialog_agregar_bitacora(self, index):
@@ -209,6 +224,8 @@ class MainWindow(QMainWindow):
                 await self.dialog_crear_cliente()
             case 1:
                 await self.dialog_agregar_orden()
+            case 2:
+                self.dialog_crear_empleado()
 
     @asyncSlot()
     async def sidebar_menu_changed(self):
@@ -220,4 +237,8 @@ class MainWindow(QMainWindow):
             case 1:
                 self.table.setModel(self.ordenes_modelo)
                 await self.ordenes_modelo.cargar_ordenes()
+            case 2:
+                self.table.setModel(self.empleados_modelo)
+                await self.empleados_modelo.cargar_emplados()
+
         self.table.resizeRowsToContents()

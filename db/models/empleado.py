@@ -50,7 +50,14 @@ class Empleado(Base):
 
     es_activo: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    fecha_ingreso: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+    _fecha_ingreso: Mapped[DateTime] = mapped_column(
+        DateTime, server_default=func.now()
+    )
+
+    @property
+    def fecha_ingreso(self):
+        # return str(self.fecha_ingreso.strftime("%m/%d/%Y %I:%M %p"))
+        return str(self._fecha_ingreso)
 
 
 # Function is in the model itself because it made more sense
