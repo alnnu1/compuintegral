@@ -32,7 +32,7 @@ class EmpleadoDialog(QDialog):
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Close
         )
         buttons.rejected.connect(self.reject)
-        buttons.accepted.connect(self.obtener_empleado)
+        buttons.accepted.connect(self.accept_empleado)
 
         user_layout.addRow(self.tr("Public name:"), self.public_name)
         user_layout.addRow(self.tr("Username:"), self.username)
@@ -48,18 +48,19 @@ class EmpleadoDialog(QDialog):
         layout.addStretch(1)
         layout.addWidget(buttons)
 
-    def obtener_empleado(self):
-        password = self.password_layout.password
-        if password:
-            empleado = Empleado(
-                usuario=self.username.text(),
-                nombre_publico=self.public_name.text(),
-                password=self.password_layout.password,
-            )
-            return empleado
+    def accept_empleado(self):
+        if self.password_layout.password:
+            self.accept()
         else:
             QMessageBox.critical(
                 self,
                 self.tr("Password must be the same"),
                 self.tr("The password must be the same"),
             )
+
+    def obtener_empleado(self):
+        return Empleado(
+            usuario=self.username.text(),
+            nombre_publico=self.public_name.text(),
+            password=self.password_layout.password,
+        )

@@ -3,6 +3,7 @@ import asyncio
 from os.path import abspath
 
 from PySide6.QtCore import QPoint, Qt
+from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QDialog,
@@ -20,7 +21,7 @@ from PySide6.QtWidgets import (
 from qasync import asyncSlot, asyncWrap
 
 from db.models import Cliente, Empleado, Orden
-from db.models_qt import ClientesModel, OrdenesModel, EmpleadosModel
+from db.models_qt import ClientesModel, EmpleadosModel, OrdenesModel
 from ui.dialogs import (
     AgregarOrdenDialog,
     BitacoraDialog,
@@ -147,13 +148,19 @@ class MainWindow(QMainWindow):
 
         context_menu = QMenu()
 
-        context_menu.addAction(
-            self.tr("Add Service Order for this Client"),
-            lambda: self.dialog_agregar_orden_index(index),
+        service_order_existing_client_action = QAction(
+            self.tr("Add Service Order for this Client"), self
+        )
+
+        service_order_existing_client_action.triggered.connect(
+            lambda: self.dialog_agregar_orden_index(index)
         )
 
         match self.sidebar_menu.currentRow():
+            case 0:
+                context_menu.addAction(service_order_existing_client_action)
             case 1:
+                context_menu.addAction(service_order_existing_client_action)
                 context_menu.addAction(
                     self.tr("Add a Log for this Service Order"),
                     lambda: self.dialog_agregar_bitacora(index),
@@ -165,10 +172,12 @@ class MainWindow(QMainWindow):
 
         context_menu.exec(self.table.viewport().mapToGlobal(pos))
 
-    def dialog_crear_empleado(self):
+    @asyncSlot()
+    async def dialog_crear_empleado(self):
         dlg = EmpleadoDialog()
         if dlg.exec() == QDialog.DialogCode.Accepted:
-            pass
+            empleado = dlg.obtener_empleado()
+            await self.empleados_modelo.agregar_empleado(empleado)
 
     @asyncSlot()
     async def dialog_agregar_bitacora(self, index):
@@ -198,7 +207,7 @@ class MainWindow(QMainWindow):
 
     @asyncSlot()
     async def dialog_agregar_orden(self, cliente_existente: Cliente = None):
-        dlg = AgregarOrdenDialog(cliente_existente)
+        dlg = AgregarOrdenDialog(self.empleado, cliente_existente)
         result = await asyncWrap(lambda: dlg.exec())
         if result == QDialog.DialogCode.Accepted:
             nueva_orden = dlg.obtener_orden()
@@ -225,7 +234,7 @@ class MainWindow(QMainWindow):
             case 1:
                 await self.dialog_agregar_orden()
             case 2:
-                self.dialog_crear_empleado()
+                await self.dialog_crear_empleado()
 
     @asyncSlot()
     async def sidebar_menu_changed(self):

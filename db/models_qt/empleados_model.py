@@ -102,7 +102,7 @@ class EmpleadosModel(QAbstractTableModel):
             self.empleados = result.all()
         self.layoutChanged.emit()
 
-    async def agregar_cliente(self, empleado: Empleado) -> None:
+    async def agregar_empleado(self, empleado: Empleado) -> None:
         self.layoutAboutToBeChanged.emit()
         async for session in session_manager.get_session():
             session.add(empleado)

@@ -4,32 +4,32 @@
 <context>
     <name>AgregarOrdenDialog</name>
     <message>
-        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="24"/>
+        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="25"/>
         <source>Add a Service Order for an existing Client</source>
         <translation>Agregar una Orden de Servicio para un Cliente Existente</translation>
     </message>
     <message>
-        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="26"/>
+        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="27"/>
         <source>Add a Service Order</source>
         <translation>Agregar una Orden de Servicio</translation>
     </message>
     <message>
-        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="37"/>
+        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="38"/>
         <source>Problems and instructions:</source>
         <translation>Problemas y instrucciones</translation>
     </message>
     <message>
-        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="47"/>
+        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="48"/>
         <source>Service Order</source>
         <translation>Orden de Servicio</translation>
     </message>
     <message>
-        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="57"/>
+        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="58"/>
         <source>Client Information</source>
         <translation>Información del Cliente</translation>
     </message>
     <message>
-        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="66"/>
+        <location filename="../ui/dialogs/agregar_orden_dialog.py" line="67"/>
         <source>Device Information</source>
         <translation>Información del Equipo</translation>
     </message>
@@ -42,12 +42,12 @@
         <translation>Agregar un registro</translation>
     </message>
     <message>
-        <location filename="../ui/dialogs/bitacora_dialog.py" line="52"/>
+        <location filename="../ui/dialogs/bitacora_dialog.py" line="51"/>
         <source>Type here the log</source>
         <translation>Ingrese aqui su registro</translation>
     </message>
     <message>
-        <location filename="../ui/dialogs/bitacora_dialog.py" line="57"/>
+        <location filename="../ui/dialogs/bitacora_dialog.py" line="55"/>
         <source>Log:</source>
         <translation>Registro:</translation>
     </message>
@@ -115,6 +115,77 @@
         <location filename="../ui/dialogs/crear_cliente_dialog.py" line="13"/>
         <source>Add a client</source>
         <translation>Agregar un Cliente</translation>
+    </message>
+</context>
+<context>
+    <name>EmpleadoDialog</name>
+    <message>
+        <location filename="../ui/dialogs/empleado_dialog.py" line="20"/>
+        <source>Add an Employee</source>
+        <translation>Agregar un Empleado</translation>
+    </message>
+    <message>
+        <location filename="../ui/dialogs/empleado_dialog.py" line="37"/>
+        <source>Public name:</source>
+        <translation>Nombre publico:</translation>
+    </message>
+    <message>
+        <location filename="../ui/dialogs/empleado_dialog.py" line="38"/>
+        <source>Username:</source>
+        <translation>Usuario:</translation>
+    </message>
+    <message>
+        <location filename="../ui/dialogs/empleado_dialog.py" line="40"/>
+        <source>User Information</source>
+        <translation>Información del Usuario</translation>
+    </message>
+    <message>
+        <location filename="../ui/dialogs/empleado_dialog.py" line="43"/>
+        <source>Password</source>
+        <translation>Contraseña</translation>
+    </message>
+    <message>
+        <location filename="../ui/dialogs/empleado_dialog.py" line="57"/>
+        <source>Password must be the same</source>
+        <translation>La contraseña debe de ser la misma</translation>
+    </message>
+    <message>
+        <location filename="../ui/dialogs/empleado_dialog.py" line="58"/>
+        <source>The password must be the same</source>
+        <translation>La contraseña debe de ser la misma</translation>
+    </message>
+</context>
+<context>
+    <name>EmpleadosModel</name>
+    <message>
+        <location filename="../db/models_qt/empleados_model.py" line="14"/>
+        <source>Register Date</source>
+        <translation>Fecha de Registro</translation>
+    </message>
+    <message>
+        <location filename="../db/models_qt/empleados_model.py" line="15"/>
+        <source>Public Name</source>
+        <translation>Nombre Publico</translation>
+    </message>
+    <message>
+        <location filename="../db/models_qt/empleados_model.py" line="16"/>
+        <source>Username</source>
+        <translation>Usuario</translation>
+    </message>
+    <message>
+        <location filename="../db/models_qt/empleados_model.py" line="17"/>
+        <source>Is Active</source>
+        <translation>Es Activo</translation>
+    </message>
+    <message>
+        <location filename="../db/models_qt/empleados_model.py" line="42"/>
+        <source>Yes</source>
+        <translation>Si</translation>
+    </message>
+    <message>
+        <location filename="../db/models_qt/empleados_model.py" line="44"/>
+        <source>No</source>
+        <translation>No</translation>
     </message>
 </context>
 <context>
@@ -201,77 +272,82 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../ui/main_window.py" line="81"/>
-        <location filename="../ui/main_window.py" line="112"/>
+        <location filename="../ui/main_window.py" line="88"/>
+        <location filename="../ui/main_window.py" line="120"/>
         <source>Add</source>
         <translation>Agregar</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="82"/>
+        <location filename="../ui/main_window.py" line="89"/>
         <source>Client</source>
         <translation>Cliente</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="83"/>
+        <location filename="../ui/main_window.py" line="90"/>
         <source>Service Order</source>
         <translation>Orden de Servicio</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="84"/>
+        <location filename="../ui/main_window.py" line="91"/>
         <source>Administrator Tools</source>
         <translation>Herramientas de Administrador</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="85"/>
+        <location filename="../ui/main_window.py" line="92"/>
         <source>Employee</source>
         <translation>Empleado</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="89"/>
+        <location filename="../ui/main_window.py" line="96"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="98"/>
+        <location filename="../ui/main_window.py" line="105"/>
         <source>Clients</source>
         <translation>Clientes</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="99"/>
+        <location filename="../ui/main_window.py" line="106"/>
         <source>Service Orders</source>
         <translation>Ordenes de Servicio</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="113"/>
+        <location filename="../ui/main_window.py" line="107"/>
+        <source>Employees</source>
+        <translation>Empleados</translation>
+    </message>
+    <message>
+        <location filename="../ui/main_window.py" line="121"/>
         <source>Modify</source>
         <translation>Modificar</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="118"/>
+        <location filename="../ui/main_window.py" line="126"/>
         <source>Search:</source>
         <translation>Buscar:</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="129"/>
+        <location filename="../ui/main_window.py" line="137"/>
         <source>Current User:</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuario Actual:</translation>
     </message>
     <message>
         <source>Current User: {self.empleado.nombre_publico}</source>
         <translation type="vanished">Usuario Actual: {self.empleado.nombre_publico}</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="144"/>
+        <location filename="../ui/main_window.py" line="152"/>
         <source>Add Service Order for this Client</source>
         <translation>Agregar un nuevo Orden de Servicio a este Cliente</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="151"/>
+        <location filename="../ui/main_window.py" line="165"/>
         <source>Add a Log for this Service Order</source>
         <translation>Agregar un nuevo Registro para esta Orden de Servicio</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="155"/>
+        <location filename="../ui/main_window.py" line="169"/>
         <source>Print a Service Order</source>
         <translation>Imprimir la Orden de Servicio</translation>
     </message>
@@ -280,23 +356,41 @@
     <name>OrdenesModel</name>
     <message>
         <location filename="../db/models_qt/ordenes_model.py" line="14"/>
+        <source>Responsible</source>
+        <translation>Responsable</translation>
+    </message>
+    <message>
+        <location filename="../db/models_qt/ordenes_model.py" line="15"/>
         <source>Client Name</source>
         <translation>Nombre del Cliente</translation>
     </message>
     <message>
-        <location filename="../db/models_qt/ordenes_model.py" line="15"/>
+        <location filename="../db/models_qt/ordenes_model.py" line="16"/>
         <source>Entry Date</source>
         <translation>Fecha de Ingreso</translation>
     </message>
     <message>
-        <location filename="../db/models_qt/ordenes_model.py" line="16"/>
+        <location filename="../db/models_qt/ordenes_model.py" line="17"/>
         <source>Device</source>
         <translation>Equipo</translation>
     </message>
     <message>
-        <location filename="../db/models_qt/ordenes_model.py" line="17"/>
+        <location filename="../db/models_qt/ordenes_model.py" line="18"/>
         <source>Order Description</source>
         <translation>Descripción de la Orden de Servicio</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordConfirmLayout</name>
+    <message>
+        <location filename="../ui/widgets/password_confirm_layout.py" line="18"/>
+        <source>Password:</source>
+        <translation>Contraseña:</translation>
+    </message>
+    <message>
+        <location filename="../ui/widgets/password_confirm_layout.py" line="19"/>
+        <source>Confirm password:</source>
+        <translation>Confirmar contraseña:</translation>
     </message>
 </context>
 </TS>

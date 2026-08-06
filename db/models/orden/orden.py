@@ -4,6 +4,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 from constants import DESCRIPTION_LENGHT
 
 from ..base import Base
+from ..empleado import Empleado
 from ..equipo import Equipo
 from .bitacora import Bitacora
 
@@ -19,7 +20,8 @@ class Orden(Base):
 
     orden_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
-    # TODO: Registrar el empleado ID que lo creo
+    empleado_id: Mapped[int] = mapped_column(ForeignKey("empleados.empleado_id"))
+    responsable: Mapped[Empleado] = relationship()
 
     equipo_id: Mapped[int] = mapped_column(ForeignKey("equipos.equipo_id"))
     equipo: Mapped[Equipo] = relationship(lazy="joined")

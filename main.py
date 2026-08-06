@@ -17,7 +17,7 @@ if __name__ == "__main__":
     app = QApplication()
 
     translator = QTranslator(app)
-    path = "./translations"
+    path = "./resources"
     if translator.load(QLocale(), "compufacil", "_", path):
         app.installTranslator(translator)
 
@@ -26,12 +26,11 @@ if __name__ == "__main__":
     QApplication.setOrganizationName(APPLICATION_NAME)
     QApplication.setApplicationName(APPLICATION_NAME)
 
-        # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
+    # QAsyncio: https://doc.qt.io/qtforpython-6/PySide6/QtAsyncio/index.html
     # QAsyncio seems to not implement connections to external services based on this
     # `NotImplementedError: QAsyncioEventLoop.create_connection() is not implemented
     event_loop = QEventLoop(app)
     asyncio.set_event_loop(event_loop)
-    app.aboutToQuit.connect(session_manager.close)
 
     login_dialog = LoginDialog()
 
@@ -43,6 +42,8 @@ if __name__ == "__main__":
     result = event_loop.run_until_complete(open_login_dialog())
 
     if result == QDialog.DialogCode.Accepted:
+        # Try to check if this fixes the Exception on Windows
+        app.aboutToQuit.connect(session_manager.close)
         main_window = MainWindow(login_dialog.empleado)
         main_window.show()
 

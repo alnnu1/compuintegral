@@ -48,9 +48,7 @@ class BitacoraDialog(QDialog):
         self.registro_text.setLineWrapMode(QTextEdit.LineWrapMode.FixedColumnWidth)
         self.registro_text.setLineWrapColumnOrWidth(79)
         # It doesn't show the rest of the text on line break
-        self.registro_text.setPlaceholderText(
-            self.tr("Type here the log")
-        )
+        self.registro_text.setPlaceholderText(self.tr("Type here the log"))
 
         registro_layout = QFormLayout()
         registro_layout.addRow(

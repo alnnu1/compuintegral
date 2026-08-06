@@ -11,6 +11,7 @@ class OrdenesModel(QAbstractTableModel):
         super().__init__()
         self.ordenes = []
         self.headers = [
+            self.tr("Responsible"),
             self.tr("Client Name"),
             self.tr("Entry Date"),
             self.tr("Device"),
@@ -31,12 +32,14 @@ class OrdenesModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.DisplayRole:
             match col:
                 case 0:
-                    return orden.equipo.propietario.nombre
+                    return orden.responsable.nombre_publico
                 case 1:
-                    return orden.fecha_ingreso
+                    return orden.equipo.propietario.nombre
                 case 2:
-                    return orden.equipo.nombre_equipo
+                    return orden.fecha_ingreso
                 case 3:
+                    return orden.equipo.nombre_equipo
+                case 4:
                     return orden.problema
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
@@ -55,20 +58,25 @@ class OrdenesModel(QAbstractTableModel):
                 self.ordenes.sort(key=lambda orden: orden.orden_id, reverse=True)
             case 0:
                 self.ordenes.sort(
-                    key=lambda orden: orden.equipo.propietario.nombre.lower(),
+                    key=lambda orden: orden.responsable.nombre_publico.lower(),
                     reverse=(order == Qt.DescendingOrder),
                 )
             case 1:
                 self.ordenes.sort(
-                    key=lambda orden: orden.equipo.nombre_equipo.lower(),
+                    key=lambda orden: orden.equipo.propietario.nombre.lower(),
                     reverse=(order == Qt.DescendingOrder),
                 )
             case 2:
                 self.ordenes.sort(
-                    key=lambda orden: orden.problema.lower(),
+                    key=lambda orden: orden.equipo.nombre_equipo.lower(),
                     reverse=(order == Qt.DescendingOrder),
                 )
             case 3:
+                self.ordenes.sort(
+                    key=lambda orden: orden.problema.lower(),
+                    reverse=(order == Qt.DescendingOrder),
+                )
+            case 4:
                 self.ordenes.sort(
                     key=lambda orden: orden.fecha_ingreso,
                     reverse=(order == Qt.DescendingOrder),
@@ -121,7 +129,11 @@ class OrdenesModel(QAbstractTableModel):
         async for session in session_manager.get_session():
             # Lazy loading only works when there is an active session running, in this
             # case is better to use eager loading (joined) to load everything we need
-            stmt = select(Orden).order_by(desc(Orden.orden_id))
+            stmt = (
+                select(Orden)
+                .options(selectinload(Orden.responsable))
+                .order_by(desc(Orden.orden_id))
+            )
             result = await session.scalars(stmt)
             self.ordenes = result.all()
 

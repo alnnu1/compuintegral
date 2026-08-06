@@ -7,18 +7,19 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from db.models import Cliente, Orden
+from db.models import Cliente, Empleado, Orden
 from ui.widgets import ClienteWidget, EquipoWidget
 
 
 class AgregarOrdenDialog(QDialog):
-    def __init__(self, cliente_existente: Cliente = None):
+    def __init__(self, empleado: Empleado, cliente_existente: Cliente = None):
         """
         Crear una orden de servicio con un cliente nuevo o con un cliente existente
         """
         super().__init__()
 
         self.cliente_existente = cliente_existente
+        self.empleado = empleado
 
         if self.cliente_existente:
             self.setWindowTitle(self.tr("Add a Service Order for an existing Client"))
@@ -82,4 +83,8 @@ class AgregarOrdenDialog(QDialog):
         equipo = self.equipo_widget.obtener_equipo()
         equipo.propietario = cliente
 
-        return Orden(equipo=equipo, problema=self.orden_problema_text.toPlainText())
+        return Orden(
+            responsable=self.empleado,
+            equipo=equipo,
+            problema=self.orden_problema_text.toPlainText(),
+        )
