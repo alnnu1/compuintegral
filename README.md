@@ -61,10 +61,21 @@ ejecute el siguiente comando:
 uv sync --extra linux
 ```
 
+Para despliegue en Windows se necesita `dumpbin`, tal como lo describe `pyside6-deploy`:
+https://doc.qt.io/qtforpython-6/deployment/deployment-pyside6-deploy.html#considerations
+
 Ejecute el siguiente comando para hacer el despliegue usando la configuración actual:
 
+- Windows:
+
 ```zsh
-uv run pyside6-deploy
+uv run pyside6-deploy -c pysidedeploy-windows.spec
+```
+
+- Linux:
+
+```zsh
+uv run pyside6-deploy -c pysidedeploy-linux.spec
 ```
 
 # Formato de código
