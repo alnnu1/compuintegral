@@ -21,7 +21,7 @@ class Orden(Base):
     orden_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     empleado_id: Mapped[int] = mapped_column(ForeignKey("empleados.empleado_id"))
-    responsable: Mapped[Empleado] = relationship()
+    responsable: Mapped[Empleado] = relationship(lazy="joined")
 
     equipo_id: Mapped[int] = mapped_column(ForeignKey("equipos.equipo_id"))
     equipo: Mapped[Equipo] = relationship(lazy="joined")

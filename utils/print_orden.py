@@ -26,6 +26,7 @@ async def print_orden(self, orden: Orden, template_path: str):
         equipo_descripcion=orden.equipo.descripcion,
         cliente_nombre=orden.equipo.propietario.nombre,
         cliente_telefono=orden.equipo.propietario.telefono_format,
+        responsable=orden.responsable.nombre_publico,
     )
 
     # Printing takes too much time mainly because of printer discovery, from what i saw

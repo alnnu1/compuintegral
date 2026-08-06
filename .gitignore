@@ -3,4 +3,4 @@ __pycache__/
 .venv
 .env
 dist/
-translations/*.qm
+resources/**/*.qm

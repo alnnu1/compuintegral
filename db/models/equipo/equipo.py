@@ -1,5 +1,3 @@
-from typing import TYPE_CHECKING
-
 from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -8,9 +6,6 @@ from constants import DESCRIPTION_LENGHT
 from ..base import Base
 from ..equipo.marca import Marca
 from ..equipo.tipo_dispositivo import TipoDispositivo
-
-if TYPE_CHECKING:
-    from ..cliente import Cliente
 
 
 class Equipo(Base):
@@ -25,7 +20,9 @@ class Equipo(Base):
     equipo_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     cliente_id: Mapped[int] = mapped_column(ForeignKey("clientes.cliente_id"))
-    propietario: Mapped[Cliente] = relationship(back_populates="equipos", lazy="joined")
+    propietario: Mapped["Cliente"] = relationship(
+        back_populates="equipos", lazy="joined"
+    )
 
     tipo_dispositivo_id: Mapped[int] = mapped_column(
         ForeignKey("tipos_dispositivo.tipo_dispositivo_id")

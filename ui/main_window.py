@@ -38,9 +38,6 @@ class MainWindow(QMainWindow):
 
         self.empleado = empleado
 
-        # TODO: Check if the top bar changes in Windows
-        self.setDocumentMode(True)
-
         self.clientes_modelo = ClientesModel()
         self.ordenes_modelo = OrdenesModel()
         self.empleados_modelo = EmpleadosModel()

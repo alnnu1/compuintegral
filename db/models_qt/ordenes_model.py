@@ -131,7 +131,6 @@ class OrdenesModel(QAbstractTableModel):
             # case is better to use eager loading (joined) to load everything we need
             stmt = (
                 select(Orden)
-                .options(selectinload(Orden.responsable))
                 .order_by(desc(Orden.orden_id))
             )
             result = await session.scalars(stmt)

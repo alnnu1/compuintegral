@@ -17,6 +17,7 @@ en este caso directamente en SQLAlchemy; Para validación de syntax o que no rea
 # TODO
 
 - Indicar indicaciones para tener el entorno compilar y construir y también para crear los ejecutables (.exe y .bin) en el README.
+- Checar diferencia entre `selecinload` y `joined`
 - Realizar un sistema de autenticación usando el mismo connection string o un servicio externo o alternativamente usuarios locales en la base de datos
 - Realizar `docstring` para SQLAlchemy usando el parámetro de `doc=''`
 - Generar docstring en general para clases y funciones
