@@ -1,5 +1,72 @@
 # Compu-Fácil
 
+Aplicación dedicada al sistema integral de Compu-Fácil usando **Python 3.13.14**, **PySide6** y **SQLAlchemy**, incluye funciones de Usuario, control de Ordenes, etc.
+
+# Requerimientos
+
+- Python **3.13.14** (version usada debido a `nautika`, es probable que funcione con versiones recientes)
+- MySQL/MariaDB (Solo MariaDB a sido probado)
+- [uv](https://docs.astral.sh/uv/)
+
+# Instalación
+
+## Entorno de Desarrollo
+
+Ejecuta los siguientes comandos para descargar el repositorio:
+
+```zsh
+git clone https://github.com/alnnu1/compufacil.git
+cd compufacil
+```
+
+Despues puedes crear el entorno virtual con el siguiente comando:
+
+```zsh
+uv sync
+```
+
+La aplicación utiliza las siguientes variables de entorno para acceder a la base de datos,
+crea un archivo `.env` y reemplaza las credenciales correspondientes, los siguientes valores son los
+valores por defecto de la aplicación:
+
+```env
+COMPUFACIL_HOST=localhost
+COMPUFACIL_PORT=3306
+COMPUFACIL_USER=root
+COMPUFACIL_PASSWORD=root
+COMPUFACIL_SCHEMA=compufacil
+```
+
+Puedes ejecutar la aplicación con el siguiente comando:
+
+```zsh
+uv run main.py
+```
+
+Esto creara un nuevo empleado privilegiado fijo en su primera ejecución y cuando no existan empleados privilegiados, 
+con las siguientes credenciales:
+
+- Usuario: **admin**
+- Contraseña: **admin**
+
+Es recomendable en producción **cambiar el nombre publico, usuario y contraseña** una vez creado el empleado,
+y mantener un solo usuario administrador en la base de datos si es posible.
+
+# Despliegue de la aplicación
+
+Para hacer el despliegue necesitaremos la dependencia `patchelf` en caso de estar en linux,
+ejecute el siguiente comando:
+
+```zsh
+uv sync --extra linux
+```
+
+Ejecute el siguiente comando para hacer el despliegue usando la configuración actual:
+
+```zsh
+uv run pyside6-deploy
+```
+
 # Formato de código
 
 https://peps.python.org/pep-0008

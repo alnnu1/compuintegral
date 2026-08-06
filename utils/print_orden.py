@@ -1,4 +1,4 @@
-from os.path import split
+from os.path import abspath, split
 
 from jinja2 import Environment, FileSystemLoader
 from PySide6.QtGui import QPagedPaintDevice, QPageSize, QTextDocument
@@ -8,9 +8,14 @@ from db.models import Orden
 
 
 # Consider using docx instead of HTML if is more convinent
-async def print_orden(self, orden: Orden, template_path: str):
+async def print_orden(self, orden: Orden, template_path: str = None):
     """Remplaza los valores de la plantilla de servicio de Ordenes, inmediatamente
     solicita al usuario final para imprimirlo"""
+
+    if not template_path:
+        # TODO: Use a Qt Resource to store the default template, also make a 
+        # configuration option for the path
+        template_path = abspath("./templates/plantilla_orden.html")
 
     # For some reason we need to seperate the dir and the filename for jinja2
     template_dir, template_filename = split(template_path)

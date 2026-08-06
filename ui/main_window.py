@@ -187,11 +187,7 @@ class MainWindow(QMainWindow):
     @asyncSlot()
     async def imprimir_orden_index(self, index):
         orden = await self.ordenes_modelo.obtener_orden_index(index)
-        await self.imprimir_orden(orden)
-
-    async def imprimir_orden(self, orden: Orden):
-        template_path = abspath("./templates/plantilla_orden.html")
-        await print_orden(self, template_path=template_path, orden=orden)
+        await print_orden(self, orden=orden)
 
     @asyncSlot()
     async def dialog_agregar_orden_index(self, index):
@@ -214,7 +210,7 @@ class MainWindow(QMainWindow):
                 await self.clientes_modelo.agregar_cliente(
                     nueva_orden.equipo.propietario
                 )
-            await self.imprimir_orden(nueva_orden)
+            await print_orden(self, orden=nueva_orden)
 
     @asyncSlot()
     async def dialog_crear_cliente(self):

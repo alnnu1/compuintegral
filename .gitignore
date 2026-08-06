@@ -2,5 +2,5 @@ __pycache__/
 .ruff_cache/
 .venv
 .env
-dist/
+build/
 resources/**/*.qm
