@@ -10,6 +10,7 @@ from qasync import QEventLoop, asyncWrap
 from constants import APPLICATION_NAME
 from db.create_db import create_db
 from db.session_manager import session_manager
+from resources import translations_rc  # noqa: F401
 from ui.dialogs import LoginDialog
 from ui.main_window import MainWindow
 
@@ -17,7 +18,7 @@ if __name__ == "__main__":
     app = QApplication()
 
     translator = QTranslator(app)
-    path = "./resources"
+    path = ":/translations"
     if translator.load(QLocale(), "compufacil", "_", path):
         app.installTranslator(translator)
 

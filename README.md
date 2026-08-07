@@ -69,12 +69,14 @@ Ejecute el siguiente comando para hacer el despliegue usando la configuración a
 - Windows:
 
 ```zsh
+mkdir build
 uv run pyside6-deploy -c pysidedeploy-windows.spec
 ```
 
 - Linux:
 
 ```zsh
+mkdir build
 uv run pyside6-deploy -c pysidedeploy-linux.spec
 ```
 
