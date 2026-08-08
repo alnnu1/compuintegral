@@ -129,10 +129,7 @@ class OrdenesModel(QAbstractTableModel):
         async for session in session_manager.get_session():
             # Lazy loading only works when there is an active session running, in this
             # case is better to use eager loading (joined) to load everything we need
-            stmt = (
-                select(Orden)
-                .order_by(desc(Orden.orden_id))
-            )
+            stmt = select(Orden).order_by(desc(Orden.orden_id))
             result = await session.scalars(stmt)
             self.ordenes = result.all()
 

@@ -1,6 +1,5 @@
 # Try to seperate as best as possible the main window file
 import asyncio
-from os.path import abspath
 
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QAction
@@ -20,7 +19,7 @@ from PySide6.QtWidgets import (
 )
 from qasync import asyncSlot, asyncWrap
 
-from db.models import Cliente, Empleado, Orden
+from db.models import Cliente, Empleado
 from db.models_qt import ClientesModel, EmpleadosModel, OrdenesModel
 from ui.dialogs import (
     AgregarOrdenDialog,

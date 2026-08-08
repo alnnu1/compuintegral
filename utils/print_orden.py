@@ -8,12 +8,14 @@ from db.models import Orden
 
 
 # Consider using docx instead of HTML if is more convinent
-async def print_orden(self, orden: Orden, template_path: str = None):
-    """Remplaza los valores de la plantilla de servicio de Ordenes, inmediatamente
-    solicita al usuario final para imprimirlo"""
+async def print_orden(self, orden: Orden, template_path: str | None = None):
+    """
+    Remplaza los valores de la plantilla de servicio de Ordenes, inmediatamente
+    solicita al usuario final para imprimirlo
+    """
 
     if not template_path:
-        # TODO: Use a Qt Resource to store the default template, also make a 
+        # TODO: Use a Qt Resource to store the default template, also make a
         # configuration option for the path
         template_path = abspath("./templates/plantilla_orden.html")
 

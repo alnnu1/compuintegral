@@ -10,7 +10,7 @@ from qasync import QEventLoop, asyncWrap
 from constants import APPLICATION_NAME
 from db.create_db import create_db
 from db.session_manager import session_manager
-from resources import translations_rc  # noqa: F401
+from resources import rc_translations  # noqa: F401
 from ui.dialogs import LoginDialog
 from ui.main_window import MainWindow
 

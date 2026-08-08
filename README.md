@@ -1,11 +1,11 @@
 # Compu-Fácil
 
-Aplicación dedicada al sistema integral de Compu-Fácil usando **Python 3.13.14**, **PySide6** y **SQLAlchemy**, incluye funciones de Usuario, control de Ordenes, etc.
+Aplicación dedicada al sistema integral de Compu-Fácil usando **Python 3.13.14**, **PySide6** y **SQLAlchemy**, incluye funciones de Usuario, control de Órdenes, etc.
 
 # Requerimientos
 
-- Python **3.13.14** (version usada debido a `nautika`, es probable que funcione con versiones recientes)
-- MySQL/MariaDB (Solo MariaDB a sido probado)
+- Python **3.13.14** (versión usada debido a `nautika`, es probable que funcione con versiones recientes)
+- MySQL/MariaDB
 - [uv](https://docs.astral.sh/uv/)
 
 # Instalación
@@ -19,7 +19,7 @@ git clone https://github.com/alnnu1/compufacil.git
 cd compufacil
 ```
 
-Despues puedes crear el entorno virtual con el siguiente comando:
+Después puedes crear el entorno virtual con el siguiente comando:
 
 ```zsh
 uv sync
@@ -43,16 +43,19 @@ Puedes ejecutar la aplicación con el siguiente comando:
 uv run main.py
 ```
 
-Esto creara un nuevo empleado privilegiado fijo en su primera ejecución y cuando no existan empleados privilegiados, 
+Esto creará un nuevo empleado privilegiado fijo en su primera ejecución y cuando no existan empleados privilegiados, 
 con las siguientes credenciales:
 
 - Usuario: **admin**
 - Contraseña: **admin**
 
-Es recomendable en producción **cambiar el nombre publico, usuario y contraseña** una vez creado el empleado,
+Es recomendable en producción **cambiar el nombre público, usuario y contraseña** una vez creado el empleado,
 y mantener un solo usuario administrador en la base de datos si es posible.
 
 # Despliegue de la aplicación
+
+Se necesita construir los objetos PySide6 para poder construir la aplicación, copia el resultado del script
+`generate_pyside_files.py` y pégalos al archivo de `pyproject.toml`
 
 Para hacer el despliegue necesitaremos la dependencia `patchelf` en caso de estar en linux,
 ejecute el siguiente comando:
@@ -62,22 +65,28 @@ uv sync --extra linux
 ```
 
 Para despliegue en Windows se necesita `dumpbin`, tal como lo describe `pyside6-deploy`:
-https://doc.qt.io/qtforpython-6/deployment/deployment-pyside6-deploy.html#considerations
+<https://doc.qt.io/qtforpython-6/deployment/deployment-pyside6-deploy.html#considerations>
+
+Antes de hacer el despliegue se necesita construir el objeto para los objetos de PySide6 y crear la carpeta del ejecutable final
+en la carpeta raíz:
+
+```zsh
+pyside6-proyect build .
+mkdir build
+```
 
 Ejecute el siguiente comando para hacer el despliegue usando la configuración actual:
 
 - Windows:
 
 ```zsh
-mkdir build
-uv run pyside6-deploy -c pysidedeploy-windows.spec
+pyside6-deploy -c pysidedeploy-windows.spec
 ```
 
 - Linux:
 
 ```zsh
-mkdir build
-uv run pyside6-deploy -c pysidedeploy-linux.spec
+pyside6-deploy -c pysidedeploy-linux.spec
 ```
 
 # Formato de código

@@ -1,7 +1,7 @@
 [project]
 name = "compufacil"
 version = "0.1.0"
-description = "Sistema para Compu-Fácil usando pyside6"
+description = "Aplicación dedicada al sistema integral de Compu-Fácil usando PySide6"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -19,4 +19,53 @@ dependencies = [
 [project.optional-dependencies]
 linux = [
     "patchelf>=0.17.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "python-lsp-ruff>=2.3.1",
+]
+
+[tool.pyside6-project]
+files = [
+    "main.py",
+    "constants.py",
+    "db/create_db.py",
+    "db/models/__init__.py",
+    "db/models/base.py",
+    "db/models/cliente.py",
+    "db/models/empleado.py",
+    "db/models/equipo/__init__.py",
+    "db/models/equipo/equipo.py",
+    "db/models/equipo/marca.py",
+    "db/models/equipo/tipo_dispositivo.py",
+    "db/models/orden/__init__.py",
+    "db/models/orden/bitacora.py",
+    "db/models/orden/orden.py",
+    "db/models_qt/__init__.py",
+    "db/models_qt/bitacoras_model.py",
+    "db/models_qt/clientes_model.py",
+    "db/models_qt/empleados_model.py",
+    "db/models_qt/equipo/__init__.py",
+    "db/models_qt/equipo/equipos_model.py",
+    "db/models_qt/equipo/marcas_model.py",
+    "db/models_qt/equipo/tipos_dispositivo_model.py",
+    "db/models_qt/ordenes_model.py",
+    "db/session_manager.py",
+    "resources/compufacil_es_MX.ts",
+    "resources/translations.qrc",
+    "ui/dialogs/__init__.py",
+    "ui/dialogs/agregar_orden_dialog.py",
+    "ui/dialogs/bitacora_dialog.py",
+    "ui/dialogs/crear_cliente_dialog.py",
+    "ui/dialogs/empleado_dialog.py",
+    "ui/dialogs/login_dialog.py",
+    "ui/main_window.py",
+    "ui/widgets/__init__.py",
+    "ui/widgets/cliente_widget.py",
+    "ui/widgets/combobox_add.py",
+    "ui/widgets/equipo_widget.py",
+    "ui/widgets/password_confirm_layout.py",
+    "utils/db_config.py",
+    "utils/print_orden.py"
 ]
