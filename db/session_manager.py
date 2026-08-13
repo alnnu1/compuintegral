@@ -1,3 +1,5 @@
+from ssl import create_default_context
+
 from qasync import asyncSlot
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -8,15 +10,18 @@ from sqlalchemy.ext.asyncio import (
 
 from utils.db_config import url
 
-# TODO: Create a __init__.py file to pass the global
-# session_manager as import db.session_manager
+# TODO: Create a __init__.py file to pass the global session_manager as import db.session_manager
 # Taken from https://dev.to/akarshan/asynchronous-database-sessions-in-fastapi-with-sqlalchemy-1o7e
 
 
 class SessionManager:
     def __init__(self):
+        ssl_context = create_default_context()
+
         self.async_session: async_sessionmaker[AsyncSession] = None
-        self.engine: AsyncEngine = create_async_engine(url)
+        self.engine: AsyncEngine = create_async_engine(
+            url, connect_args={"ssl": ssl_context}
+        )
 
         # https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html
         # expire_on_commit value in https://github.com/sqlalchemy/sqlalchemy/discussions/11495
@@ -34,7 +39,7 @@ class SessionManager:
         async with self.session_factory() as session:
             try:
                 yield session
-            # Check type of exception
+            # TODO: Check type of exception
             except Exception as e:
                 raise Exception(e)
                 await session.rollback()
