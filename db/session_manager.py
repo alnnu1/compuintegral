@@ -17,6 +17,7 @@ from utils.db_config import url
 class SessionManager:
     def __init__(self):
         ssl_context = create_default_context()
+        ssl_context.check_hostname = False
 
         self.async_session: async_sessionmaker[AsyncSession] = None
         self.engine: AsyncEngine = create_async_engine(

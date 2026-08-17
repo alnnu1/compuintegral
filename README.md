@@ -25,6 +25,12 @@ Después puedes crear el entorno virtual con el siguiente comando:
 uv sync
 ```
 
+Puedes acceder a los paquetes directamente desde PATH usando el siguiente comando:
+
+```zsh
+source ./.venv/bin/activate
+```
+
 La aplicación utiliza las siguientes variables de entorno para acceder a la base de datos,
 crea un archivo `.env` y reemplaza las credenciales correspondientes, los siguientes valores son los
 valores por defecto de la aplicación:
@@ -52,6 +58,11 @@ con las siguientes credenciales:
 Es recomendable en producción **cambiar el nombre público, usuario y contraseña** una vez creado el empleado,
 y mantener un solo usuario administrador en la base de datos si es posible.
 
+Actualiza el `pyproject.toml` si se cambiaron/agregaron archivos, corre el archivo `generate_pyside_files.py`
+y toma el resultado y colócalo dentro de `pyproject.toml`
+
+Verifica el formato y reglas usando `ruff format` y `ruff check --fix`,
+
 # Despliegue de la aplicación
 
 Se necesita construir los objetos PySide6 para poder construir la aplicación, copia el resultado del script
@@ -71,7 +82,7 @@ Antes de hacer el despliegue se necesita construir el objeto para los objetos de
 en la carpeta raíz:
 
 ```zsh
-pyside6-proyect build .
+pyside6-project build .
 mkdir build
 ```
 

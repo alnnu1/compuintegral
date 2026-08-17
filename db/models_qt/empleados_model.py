@@ -45,10 +45,18 @@ class EmpleadosModel(QAbstractTableModel):
                 case _:
                     return None
         elif role == Qt.ItemDataRole.BackgroundRole and col == 3:
+            # TODO: Check if QGuiApplication.styleHints().colorScheme() changes
+            # otherwise use darkdetect or a palette
             if empleado.es_activo:
-                return QBrush(QColor("lightgreen"))
+                if True:
+                    return QBrush(QColor("lightgreen"))
+                else:
+                    return QBrush(QColor("darkgreen"))
             else:
-                return QBrush(QColor("lightred"))
+                if True:
+                    return QBrush(QColor("lightred"))
+                else:
+                    return QBrush(QColor("darkred"))
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         if role == Qt.ItemDataRole.DisplayRole:

@@ -1,29 +1,30 @@
-from os.path import abspath, split
-
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Template
+from PySide6.QtCore import QFile, QIODevice
 from PySide6.QtGui import QPagedPaintDevice, QPageSize, QTextDocument
 from PySide6.QtPrintSupport import QPrintDialog, QPrinter
 
 from db.models import Orden
+from resources import rc_templates  # noqa: F401
 
 
 # Consider using docx instead of HTML if is more convinent
-async def print_orden(self, orden: Orden, template_path: str | None = None):
+async def print_orden(self, orden: Orden):
     """
     Remplaza los valores de la plantilla de servicio de Ordenes, inmediatamente
     solicita al usuario final para imprimirlo
     """
 
-    if not template_path:
-        # TODO: Use a Qt Resource to store the default template, also make a
-        # configuration option for the path
-        template_path = abspath("./templates/plantilla_orden.html")
+    if True:
+        template_path = ":/templates/plantilla_orden.html"
 
-    # For some reason we need to seperate the dir and the filename for jinja2
-    template_dir, template_filename = split(template_path)
+        file = QFile(template_path)
+        if not file.open(QIODevice.OpenModeFlag.ReadOnly | QIODevice.OpenModeFlag.Text):
+            raise FileNotFoundError("Template not found")
 
-    env = Environment(enable_async=True, loader=FileSystemLoader(template_dir))
-    template = env.get_template(template_filename)
+        template_content = bytes(file.readAll()).decode("utf-8")
+        file.close()
+
+    template = Template(template_content, enable_async=True)
 
     output = await template.render_async(
         orden_id=orden.orden_id,
@@ -40,7 +41,7 @@ async def print_orden(self, orden: Orden, template_path: str | None = None):
     # initializing both QPrinter and QPrintDialog both takes a certain amount of time to
     # finish from searching, find if is possible to lower the amount of time it takes to
     # do discovery in the network, a solution would be to initialize both instances on
-    # startup, and use the instances here instead
+    # startup, and use the instances here instead, however seems that it only happens on linux
     printer = QPrinter(QPrinter.PrinterMode.ScreenResolution)
     printer.setPdfVersion(QPagedPaintDevice.PdfVersion.PdfVersion_1_6)
     printer.setPageSize(QPageSize.PageSizeId.Letter)

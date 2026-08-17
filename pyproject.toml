@@ -5,8 +5,8 @@ description = "Aplicación dedicada al sistema integral de Compu-Fácil usando P
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "aiomysql>=0.3.2",
     "argon2-cffi>=25.1.0",
+    "asyncmy>=0.2.14",
     "jinja2>=3.1.6",
     "nuitka>=4.1.3",
     "phonenumbers>=9.0.32",
@@ -28,6 +28,7 @@ dev = [
 
 [tool.ruff]
 target-version = "py313"
+extend-exclude = ["rc_*"]
 
 [tool.pyside6-project]
 files = [
@@ -55,8 +56,9 @@ files = [
     "db/models_qt/equipo/tipos_dispositivo_model.py",
     "db/models_qt/ordenes_model.py",
     "db/session_manager.py",
-    "resources/compufacil_es_MX.ts",
+    "resources/templates.qrc",
     "resources/translations.qrc",
+    "resources/translations/compufacil_es_MX.ts",
     "ui/dialogs/__init__.py",
     "ui/dialogs/agregar_orden_dialog.py",
     "ui/dialogs/bitacora_dialog.py",
