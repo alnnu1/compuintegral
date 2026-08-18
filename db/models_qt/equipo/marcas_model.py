@@ -27,7 +27,7 @@ class MarcasModel(QAbstractListModel):
         self.layoutAboutToBeChanged.emit()
 
         async for session in session_manager.get_session():
-            stmt = select(Marca)
+            stmt = select(Marca).order_by(Marca.marca_id)
             result = await session.scalars(stmt)
             self.marcas = result.all()
 
@@ -43,3 +43,9 @@ class MarcasModel(QAbstractListModel):
 
         self.marcas.append(marca)
         self.layoutChanged.emit()
+
+    def find_index_by_id(self, marca_id):
+        for i, marca in enumerate(self.marcas):
+            if marca.marca_id == marca_id:
+                return i
+        return -1

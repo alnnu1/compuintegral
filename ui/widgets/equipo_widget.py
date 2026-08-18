@@ -103,12 +103,15 @@ class EquipoWidget(QWidget):
 
     def equipos_combobox_index_changed(self, index):
         equipo = self.equipos_model.equipos[index]
-        # Im gonna leave it like this, but it's a shortcut,
-        # it should find the model with the id and select it
+        tipo_dispositivo_id = equipo.tipo_dispositivo.tipo_dispositivo_id
+        marca_id = equipo.marca.marca_id
+
         self.tipo_dispositivo_combobox.combobox.setCurrentIndex(
-            equipo.tipo_dispositivo_id - 1
+            self.tipo_dispositivo_model.find_index_by_id(tipo_dispositivo_id)
         )
-        self.marca_combobox.combobox.setCurrentIndex(equipo.marca_id - 1)
+        self.marca_combobox.combobox.setCurrentIndex(
+            self.marca_model.find_index_by_id(marca_id)
+        )
 
         self.equipo_descripcion_text.setText(equipo.descripcion)
 

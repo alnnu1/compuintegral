@@ -28,7 +28,7 @@ class TiposDipositivoModel(QAbstractListModel):
         self.layoutAboutToBeChanged.emit()
 
         async for session in session_manager.get_session():
-            stmt = select(TipoDispositivo)
+            stmt = select(TipoDispositivo).order_by(TipoDispositivo.tipo_dispositivo_id)
             result = await session.scalars(stmt)
             self.tipos_dispositivo = result.all()
 
@@ -44,3 +44,9 @@ class TiposDipositivoModel(QAbstractListModel):
 
         self.tipos_dispositivo.append(tipo_dispositivo)
         self.layoutChanged.emit()
+
+    def find_index_by_id(self, tipo_dispositivo_id):
+        for i, tipo_dispositivo in enumerate(self.tipos_dispositivo):
+            if tipo_dispositivo.tipo_dispositivo_id == tipo_dispositivo_id:
+                return i
+        return -1
