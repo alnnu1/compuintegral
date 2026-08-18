@@ -68,7 +68,7 @@ macos.permissions =
 mode = onefile
 
 # specify any extra nuitka arguments
-extra_args = --quiet --noinclude-qt-translations --include-package=argon2 --include-module=_cffi_backend --windows-console-mode=disable
+extra_args = --quiet --noinclude-qt-translations --include-package=argon2 --include-module=_cffi_backend --windows-console-mode=disable --include-package=asyncmy
 
 [buildozer]
 
