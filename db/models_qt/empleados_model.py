@@ -1,5 +1,5 @@
 from PySide6.QtCore import QAbstractTableModel, Qt
-from PySide6.QtGui import QBrush, QColor
+from PySide6.QtGui import QBrush, QColor, QGuiApplication
 from sqlalchemy import desc, select
 
 from ..models import Empleado
@@ -47,13 +47,14 @@ class EmpleadosModel(QAbstractTableModel):
         elif role == Qt.ItemDataRole.BackgroundRole and col == 3:
             # TODO: Check if QGuiApplication.styleHints().colorScheme() changes
             # otherwise use darkdetect or a palette
+            scheme = QGuiApplication.styleHints().colorScheme()
             if empleado.es_activo:
-                if True:
+                if scheme in (Qt.ColorScheme.Light, Qt.ColorScheme.Unknown):
                     return QBrush(QColor("lightgreen"))
                 else:
                     return QBrush(QColor("darkgreen"))
             else:
-                if True:
+                if scheme in (Qt.ColorScheme.Light, Qt.ColorScheme.Unknown):
                     return QBrush(QColor("lightred"))
                 else:
                     return QBrush(QColor("darkred"))

@@ -1,4 +1,5 @@
 from ssl import create_default_context
+import sys
 
 from qasync import asyncSlot
 from sqlalchemy.ext.asyncio import (
@@ -16,13 +17,21 @@ from utils.db_config import url
 
 class SessionManager:
     def __init__(self):
-        ssl_context = create_default_context()
-        ssl_context.check_hostname = False
+        connect_args = {}
 
+        if sys.platform.startswith("linux"):
+            ssl_context = create_default_context()
+            ssl_context.check_hostname = False
+            connect_args["ssl"] = ssl_context
+
+        # https://github.com/long2ice/asyncmy/issues/107
+        # Looks like on Windows TLS doesn't work because it has to use another (outdated) event loop policy 
+        # so wait until it fixes itself, or for now enable TLS only on Linux
         self.async_session: async_sessionmaker[AsyncSession] = None
         self.engine: AsyncEngine = create_async_engine(
-            url, connect_args={"ssl": ssl_context}
+            url, connect_args=connect_args
         )
+        self.engine.connect
 
         # https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html
         # expire_on_commit value in https://github.com/sqlalchemy/sqlalchemy/discussions/11495
