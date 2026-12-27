@@ -1,6 +1,6 @@
-# Compu-Fácil
+# Compuintegral
 
-Aplicación dedicada al sistema integral de Compu-Fácil usando **Python 3.13.14**, **PySide6** y **SQLAlchemy**, incluye funciones de Usuario, control de Órdenes, etc.
+Aplicación dedicada al sistema integral usando **Python 3.13.14**, **PySide6** y **SQLAlchemy**, incluye funciones de Usuario, control de Órdenes, etc.
 
 # Requerimientos
 
@@ -15,8 +15,8 @@ Aplicación dedicada al sistema integral de Compu-Fácil usando **Python 3.13.14
 Ejecuta los siguientes comandos para descargar el repositorio:
 
 ```zsh
-git clone https://github.com/alnnu1/compufacil.git
-cd compufacil
+git clone https://github.com/alnnu1/compuintegral.git
+cd compuintegral
 ```
 
 Después puedes crear el entorno virtual con el siguiente comando:
@@ -36,11 +36,11 @@ crea un archivo `.env` y reemplaza las credenciales correspondientes, los siguie
 valores por defecto de la aplicación:
 
 ```env
-COMPUFACIL_HOST=localhost
-COMPUFACIL_PORT=3306
-COMPUFACIL_USER=root
-COMPUFACIL_PASSWORD=root
-COMPUFACIL_SCHEMA=compufacil
+COMPUINTEGRAL_HOST=localhost
+COMPUINTEGRAL_PORT=3306
+COMPUINTEGRAL_USER=root
+COMPUINTEGRAL_PASSWORD=root
+COMPUINTEGRAL_SCHEMA=compuintegral
 ```
 
 Puedes ejecutar la aplicación con el siguiente comando:
@@ -116,6 +116,7 @@ en este caso directamente en SQLAlchemy; Para validación de syntax o que no rea
 
 # TODO
 
+- Reescribir todo en inglés, dejando UI en español
 - Indicar indicaciones para tener el entorno compilar y construir y también para crear los ejecutables (.exe y .bin) en el README.
 - Checar diferencia entre `selecinload` y `joined`
 - Realizar un sistema de autenticación usando el mismo connection string o un servicio externo o alternativamente usuarios locales en la base de datos
@@ -127,6 +128,5 @@ en este caso directamente en SQLAlchemy; Para validación de syntax o que no rea
 - Ver como usar `typing` para anotar funciones
 - Agregar archivo nativo de traducción de Qt para español, con el fin de tener una consistencia en los textos y permitir corregir errores gramaticales
 - Considerar usar QML en algún momento
-- Reescribir todo en ingles, dejando UI en español
 - Hacer la validación de fields
 - Arreglar las tablas para que sea útil utilizarlas en el menú principal
