@@ -17,6 +17,8 @@ class LoginDialog(QDialog):
         super().__init__()
         self.setWindowTitle(self.tr("Login"))
 
+        self.empleado = None
+
         self.user_field = QLineEdit()
         self.user_field.setMaxLength(USER_LENGTH)
 

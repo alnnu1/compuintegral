@@ -1,5 +1,5 @@
 [project]
-name = "compuintegral"
+name = "Compuintegral"
 version = "0.1.0"
 description = "Aplicación dedicada al sistema integral de ordenes usando PySide6"
 readme = "README.md"
